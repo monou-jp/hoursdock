@@ -1,0 +1,22 @@
+{
+  "name": "hoursdock",
+  "version": "1.0.0",
+  "description": "「診療中」「受付終了」「本日休診」を自動で切り替える表示ライブラリ",
+  "main": "hoursdock.js",
+  "unpkg": "hoursdock.min.js",
+  "jsdelivr": "hoursdock.min.js",
+  "files": [
+    "hoursdock.js",
+    "hoursdock.min.js"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/monou-jp/hoursdock.git"
+  },
+  "homepage": "https://monou-jp.github.io/hoursdock/",
+  "author": "門王 (https://monou.jp)",
+  "license": "BSD-3-Clause"
+}
