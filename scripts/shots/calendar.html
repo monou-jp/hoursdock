@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>calendar</title>
+<link rel="stylesheet" href="shot.css">
+<style>
+  .grid { display: grid; grid-template-columns: 470px 1fr; gap: 32px; font-size: 17px; }
+  .hoursdock-cal td { height: 2.9em; }
+  h2 { font-size: 19px; margin: 0 0 10px; }
+  .hoursdock-notice { font-size: 16px; }
+</style>
+<script>window.HOURSDOCK_CONFIG = { now: function () { return new Date('2026-12-23T11:40:00+09:00'); } };</script>
+<script src="../../dist/hoursdock.js" defer></script>
+</head>
+<body>
+<div class="frame" style="padding-top:26px">
+  <div class="grid">
+    <div><div id="c" data-hoursdock="calendar"
+       data-hours="月火水金 9:00-12:00/11:30, 16:00-19:00/18:30; 木土 9:00-12:00/11:30"
+       data-closed="日祝, 第2土曜, 12/29-1/3(年末年始)"
+       data-open="2026-12-30 9:00-11:00(臨時診療)"></div></div>
+    <div>
+      <h2>お知らせ</h2>
+      <div data-hoursdock="notice" data-from="#c" data-days="60"></div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

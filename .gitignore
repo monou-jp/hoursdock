@@ -1,2 +1,30 @@
-.idea/
+# 依存パッケージ
 node_modules/
+
+# エディター・IDE
+.idea/
+.vscode/
+*.swp
+*~
+
+# OS が作るファイル
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ログ・一時ファイル
+*.log
+npm-debug.log*
+.npm/
+coverage/
+.cache/
+tmp/
+
+# npm pack の出力
+*.tgz
+
+# 環境変数（秘密情報を含むことがあるため）
+.env
+.env.*
+
+# 注意: dist/ と docs/hoursdock.* はビルドの成果物ですが、CDN と GitHub Pages から配るためコミットします

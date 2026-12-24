@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>マニュアル | HoursDock</title>
+<meta name="description" content="HoursDock の導入方法、時間と休みの書き方、表示の種類、属性の一覧、JavaScript API、見た目の変え方、トラブルシューティング。">
+<link rel="canonical" href="https://monou-jp.github.io/hoursdock/guide.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0b5c7a">
+<meta property="og:title" content="マニュアル | HoursDock">
+<meta property="og:image" content="https://monou-jp.github.io/hoursdock/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/site.js"></script>
+<script>window.HOURSDOCK_CONFIG = { now: function () { return new Date('2026-12-23T11:40:00+09:00'); } };</script>
+<script src="hoursdock.min.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">本文へ移動</a>
+<header class="site-head">
+  <div class="w">
+    <a class="logo" href="./"><img src="img/logo.svg" alt="" width="28" height="28">HoursDock</a>
+    <nav class="site-nav" aria-label="サイト内">
+      <a href="./">トップ</a>
+      <a href="guide.html" aria-current="page">マニュアル</a>
+      <a href="playground.html">設定を作る</a>
+      <a href="https://github.com/monou-jp/hoursdock/tree/main/examples">サンプル集</a>
+      <a href="https://github.com/monou-jp/hoursdock">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<div class="w doc">
+<nav class="doc-toc" aria-label="目次">
+  <ol>
+    <li><a href="#install">導入する</a>
+      <ol><li><a href="#install-file">ファイルを置く</a></li><li><a href="#install-cdn">CDN</a></li><li><a href="#install-npm">npm</a></li><li><a href="#install-local">手元で試す</a></li></ol></li>
+    <li><a href="#syntax">時間と休みの書き方</a>
+      <ol><li><a href="#hours">診療時間</a></li><li><a href="#days">曜日</a></li><li><a href="#closed">休み</a></li><li><a href="#open">臨時の時間</a></li><li><a href="#priority">優先順位</a></li></ol></li>
+    <li><a href="#views">表示の種類</a></li>
+    <li><a href="#attrs">属性の一覧</a></li>
+    <li><a href="#status">状態の種類</a></li>
+    <li><a href="#holidays">祝日</a></li>
+    <li><a href="#ics">.ics で休みを管理</a></li>
+    <li><a href="#jsonld">構造化データ</a></li>
+    <li><a href="#style">見た目を変える</a></li>
+    <li><a href="#labels">文言を変える</a></li>
+    <li><a href="#api">JavaScript API</a></li>
+    <li><a href="#csp">CSP がある環境</a></li>
+    <li><a href="#trouble">うまく動かないとき</a></li>
+    <li><a href="#env">動作環境・制限</a></li>
+  </ol>
+</nav>
+
+<main id="main">
+<h1>マニュアル</h1>
+<p class="lead">HoursDock の導入から、書き方の細かな決まり、JavaScript からの使い方までをまとめています。このページの表示例は、すべて「2026年12月23日（水）11:40」の時点で描いています。</p>
+
+<h2 id="install">導入する</h2>
+<h3 id="install-file">ファイルを置く（おすすめ）</h3>
+<ol>
+  <li><a href="hoursdock.min.js" download>hoursdock.min.js</a> をダウンロードし、サイトの中（例: <code>/js/hoursdock.min.js</code>）に置きます。</li>
+  <li>HTML に script タグを1行足し、表示したい場所に要素を置きます。</li>
+</ol>
+<pre><code>&lt;script src="/js/hoursdock.min.js" defer&gt;&lt;/script&gt;
+
+&lt;div data-hoursdock
+     data-hours="月火水金 9:00-12:00/11:30, 16:00-19:00/18:30; 木土 9:00-12:00/11:30"
+     data-closed="日祝, 第2土曜, 12/29-1/3(年末年始)"&gt;&lt;/div&gt;</code></pre>
+<p>読みやすい非圧縮版（<a href="hoursdock.js" download>hoursdock.js</a>）と、標準の CSS（<a href="hoursdock.css" download>hoursdock.css</a>）も配布しています。CSS は自動で入るので、ふつうは読み込む必要はありません（<a href="#csp">CSP がある環境</a>を除く）。</p>
+
+<h3 id="install-cdn">CDN から読み込む</h3>
+<p>ファイルを置けない場合は jsDelivr から読み込めます。版の番号を必ず指定してください（指定しないと、新しい版で表示が変わることがあります）。</p>
+<pre><code>&lt;script src="https://cdn.jsdelivr.net/gh/monou-jp/hoursdock@1.1.0/dist/hoursdock.min.js" defer&gt;&lt;/script&gt;</code></pre>
+<div class="note warn"><p>院内の業務システムや、外部に接続できない環境では、ファイルを置く方法を使ってください。CDN を使う場合は、<a href="https://developer.mozilla.org/ja/docs/Web/Security/Subresource_Integrity">SRI（integrity 属性）</a>を付けると、配信元でファイルが書き換えられても実行されません。</p></div>
+
+<h3 id="install-npm">npm で入れる</h3>
+<p>ビルドツールを使うサイトでは、GitHub から直接入れられます。</p>
+<pre><code>npm install github:monou-jp/hoursdock#v1.1.0</code></pre>
+<pre><code>// 画面への表示（data-hoursdock の要素を自動で探します）
+import 'hoursdock';
+
+// 判定だけ使う（Node.js でも動きます）
+const HoursDock = require('hoursdock');
+const s = HoursDock.create({ hours: '平日 9:00-18:00', closed: '土日祝' });
+console.log(s.status().label);</code></pre>
+<p>TypeScript の型定義（<code>types/hoursdock.d.ts</code>）も同梱しています。</p>
+
+<h3 id="install-local">手元で試す</h3>
+<p>リポジトリを取得し、サンプル集をブラウザで開きます。Node.js 18 以降が必要です。</p>
+<pre><code>git clone https://github.com/monou-jp/hoursdock.git
+cd hoursdock
+npm install        # テストと圧縮に使う道具を入れる
+npm test           # テストを実行
+npm run serve      # http://localhost:8080/examples/ でサンプル集を開く</code></pre>
+<p><code>examples/</code> の HTML はダブルクリックで開いても動きます（.ics を読むサンプルだけは <code>npm run serve</code> が必要です）。</p>
+
+<h2 id="syntax">時間と休みの書き方</h2>
+<p>全角・半角、<code>〜</code> と <code>-</code>、<code>、</code> と <code>,</code> はどちらで書いても同じように読みます。書き間違いがあると表示せず、ブラウザのコンソールに理由を出します。<a href="playground.html">設定を作るページ</a>で、入力しながら確かめられます。</p>
+
+<h3 id="hours">診療時間（data-hours）</h3>
+<p><code>曜日 開始-終了/受付終了</code> の形で書きます。</p>
+<div class="table-wrap"><table class="ref">
+<thead><tr><th>書き方</th><th>意味</th></tr></thead>
+<tbody>
+<tr><td><code>月-金 9:00-18:00</code></td><td>月曜から金曜、9時から18時</td></tr>
+<tr><td><code>月火水金 9:00-12:00/11:30</code></td><td><code>/</code> の後ろは受付終了。11:30 から 12:00 は「受付終了」と表示</td></tr>
+<tr><td><code>9:00-17:00 受付16:30まで</code><br><code>9:00-17:00(受付16:30まで)</code><br><code>17:00-23:00 LO22:30</code></td><td><code>/</code> の代わりに「受付」「LO」「L.O.」も使える</td></tr>
+<tr><td><code>月 9:00-12:00, 16:00-19:00</code></td><td>同じ日の時間帯は <code>,</code> で区切る（午前・午後の2部制）</td></tr>
+<tr><td><code>平日 9:00-18:00; 土 9:00-12:00</code></td><td>曜日の組は <code>;</code> か改行で区切る</td></tr>
+<tr><td><code>金土 18:00-2:00/1:30</code></td><td>終了が開始より前なら翌日の時刻（深夜2時まで）。<code>18:00-26:00</code> とも書ける</td></tr>
+<tr><td><code>月-木 17:00-24:00</code></td><td>24時ちょうどまで</td></tr>
+<tr><td><code>毎日 0:00-0:00</code></td><td>24時間</td></tr>
+</tbody></table></div>
+<p>次の場合はエラーになります: 開始が 24:00 以降、24時間を超える時間帯、同じ日の時間帯の重なり（<code>9:00-12:00, 11:00-13:00</code>）、受付終了が終了より後。</p>
+
+<h3 id="days">曜日の書き方</h3>
+<div class="table-wrap"><table class="ref">
+<thead><tr><th>書き方</th><th>意味</th></tr></thead>
+<tbody>
+<tr><td><code>月</code> <code>月曜</code> <code>月曜日</code></td><td>月曜</td></tr>
+<tr><td><code>月火水金</code> <code>月・水・金</code> <code>土日</code></td><td>並べて書いた曜日</td></tr>
+<tr><td><code>月-金</code> <code>月〜金</code> <code>金-月</code></td><td>範囲（週をまたいでもよい）</td></tr>
+<tr><td><code>平日</code> / <code>毎日</code></td><td>月〜金 / 日〜土と祝日</td></tr>
+<tr><td><code>祝</code> <code>祝日</code></td><td>祝日（振替休日・国民の休日を含む）</td></tr>
+<tr><td><code>第2土</code> <code>第2・4土</code> <code>第2,第4土曜</code> <code>第1,3水曜</code></td><td>月の第◯週の曜日</td></tr>
+<tr><td><code>最終金曜</code> <code>第1・最終水</code></td><td>月の最後の曜日</td></tr>
+</tbody></table></div>
+<p>第◯曜日の時間は、通常の曜日の時間より優先します。例えば <code>土 9:00-12:00; 第2・4土 9:00-17:00</code> と書くと、第2・第4土曜だけ 17:00 まで、ほかの土曜は 12:00 までになります。</p>
+
+<h3 id="closed">休み（data-closed）</h3>
+<p><code>,</code> か <code>;</code> で区切って並べます。<code>(お盆)</code> のように、かっこで理由を添えると表示に出ます。</p>
+<div class="table-wrap"><table class="ref">
+<thead><tr><th>書き方</th><th>意味</th></tr></thead>
+<tbody>
+<tr><td><code>日祝</code> <code>土日祝</code></td><td>毎週の曜日と、祝日</td></tr>
+<tr><td><code>第2土曜</code> <code>最終金曜(研修日)</code></td><td>月の第◯曜日・最終曜日</td></tr>
+<tr><td><code>12/29-1/3(年末年始)</code> <code>8月13日〜15日(お盆)</code> <code>8/25-27</code></td><td>毎年の日付（年をまたいでもよい）</td></tr>
+<tr><td><code>2027-01-15(学会)</code> <code>2026-08-13~2026-08-15</code> <code>2027年2月3日〜5日</code></td><td>その年だけの日付</td></tr>
+</tbody></table></div>
+<p>理由に「休診」（店舗は「休業」）を含めると、「本日休診（臨時休診）」のように重ねずに「本日臨時休診」と表示します。</p>
+
+<h3 id="open">臨時の時間（data-open）</h3>
+<p>休みの日に臨時で開ける日や、時間を変える日を <code>日付 時間(理由)</code> で書きます。複数は <code>;</code> で区切ります。</p>
+<pre><code>data-open="2026-12-30 9:00-11:00(臨時診療); 2027-01-09 9:00-12:00/11:30, 14:00-16:00"</code></pre>
+
+<h3 id="priority">優先順位</h3>
+<p>同じ日に複数の指定が当てはまるときは、次の順で決まります。</p>
+<ol>
+  <li>臨時の時間（<code>data-open</code>）</li>
+  <li>日付で指定した休み（<code>data-closed</code> の日付、.ics の予定）</li>
+  <li>曜日で指定した休み・祝日（<code>data-closed</code> の曜日、<code>祝</code>）</li>
+  <li>祝日の時間（<code>data-hours</code> の <code>祝</code>）。<code>data-holidays="normal"</code> でなければ、祝日は休み</li>
+  <li>通常の曜日の時間（第◯曜日の指定が先）</li>
+</ol>
+
+<h2 id="views">表示の種類</h2>
+<p><code>data-hoursdock</code> の値で、表示の種類を選びます。2つ目以降の表示は <code>data-from</code> で設定を使い回すと、書き直す場所が1か所で済みます。</p>
+<div class="table-wrap"><table class="ref">
+<thead><tr><th>値</th><th>表示</th><th>表示例</th></tr></thead>
+<tbody>
+<tr><td><code>badge</code>（省略時）</td><td>いまの状態と補足</td><td><div id="g" data-hoursdock data-hours="月火水金 9:00-12:00/11:30, 16:00-19:00/18:30; 木土 9:00-12:00/11:30" data-closed="日祝, 第2土曜, 12/29-1/3(年末年始)" data-open="2026-12-30 9:00-11:00(臨時診療)"></div></td></tr>
+<tr><td><code>table</code></td><td>週間の時間表</td><td style="min-width:22rem"><div data-hoursdock="table" data-from="#g"></div></td></tr>
+<tr><td><code>calendar</code></td><td>月のカレンダー。前後12か月まで移動できる</td><td style="min-width:18rem"><div data-hoursdock="calendar" data-from="#g"></div></td></tr>
+<tr><td><code>notice</code></td><td>この先の臨時休診・祝日・臨時診療の一覧。いつもの曜日どおりの休みは出さない</td><td><div data-hoursdock="notice" data-from="#g" data-days="30"></div></td></tr>
+</tbody></table></div>
+<pre><code>&lt;div id="clinic" data-hoursdock data-hours="..." data-closed="..."&gt;&lt;/div&gt;
+&lt;div data-hoursdock="table"    data-from="#clinic"&gt;&lt;/div&gt;
+&lt;div data-hoursdock="calendar" data-from="#clinic" data-week-start="mon"&gt;&lt;/div&gt;
+&lt;div data-hoursdock="notice"   data-from="#clinic" data-days="30"&gt;&lt;/div&gt;</code></pre>
+
+<h2 id="attrs">属性の一覧</h2>
+<div class="table-wrap"><table class="ref">
+<thead><tr><th>属性</th><th>既定値</th><th>内容</th></tr></thead>
+<tbody>
+<tr><td><code>data-hoursdock</code></td><td><code>badge</code></td><td>表示の種類。<code>badge</code> / <code>table</code> / <code>calendar</code> / <code>notice</code></td></tr>
+<tr><td><code>data-hours</code></td><td>なし</td><td>診療時間（<a href="#hours">書き方</a>）</td></tr>
+<tr><td><code>data-closed</code></td><td>なし</td><td>休み（<a href="#closed">書き方</a>）</td></tr>
+<tr><td><code>data-open</code></td><td>なし</td><td>臨時の時間（<a href="#open">書き方</a>）</td></tr>
+<tr><td><code>data-holidays</code></td><td><code>closed</code></td><td><code>normal</code> にすると祝日も曜日どおり。<code>data-hours</code> に <code>祝</code> があればそちらを優先</td></tr>
+<tr><td><code>data-preset</code></td><td><code>clinic</code></td><td>文言の種類。<code>clinic</code>（医院） / <code>shop</code>（店舗） / <code>office</code>（事務所）</td></tr>
+<tr><td><code>data-labels</code></td><td>なし</td><td>文言の一部を変える（JSON）。<a href="#labels">文言を変える</a></td></tr>
+<tr><td><code>data-detail</code></td><td><code>true</code></td><td><code>false</code> で「受付は11:30まで」などの補足を出さない</td></tr>
+<tr><td><code>data-soon</code></td><td><code>0</code></td><td>受付終了（受付終了がなければ終了）の何分前から「まもなく受付終了」にするか</td></tr>
+<tr><td><code>data-days</code></td><td><code>60</code></td><td><code>notice</code> で何日先まで出すか</td></tr>
+<tr><td><code>data-week-start</code></td><td><code>sun</code></td><td><code>calendar</code> の週の始まり。<code>mon</code> で月曜始まり</td></tr>
+<tr><td><code>data-ics</code></td><td>なし</td><td>休みを登録したカレンダー（.ics）の URL。<a href="#ics">.ics で休みを管理</a></td></tr>
+<tr><td><code>data-ics-match</code></td><td><code>休</code></td><td>この語を件名に含む終日予定を休みにする</td></tr>
+<tr><td><code>data-jsonld</code></td><td>なし</td><td>構造化データを <code>&lt;head&gt;</code> に入れる。<a href="#jsonld">構造化データ</a></td></tr>
+<tr><td><code>data-from</code></td><td>なし</td><td>別の要素の設定を使い回す（CSS セレクタ）。<code>data-soon</code> <code>data-days</code> <code>data-week-start</code> <code>data-detail</code> は自分の要素の指定が優先</td></tr>
+</tbody></table></div>
+
+<h3>ページ全体の設定（HOURSDOCK_CONFIG）</h3>
+<p>hoursdock.js より前に <code>window.HOURSDOCK_CONFIG</code> を書くと、すべての表示に共通の設定を渡せます。各要素の属性がそれより優先されます。</p>
+<pre><code>&lt;script&gt;
+window.HOURSDOCK_CONFIG = {
+  preset: 'shop',        // 属性と同じ項目（hours, closed, open, holidays, preset, labels, soon, days, weekStart ...）
+  autoInit: false,       // 読み込み時に自動で表示しない（HoursDock.init() を自分で呼ぶ）
+  css: false,            // 標準の CSS を入れない
+  cssNonce: 'abc123',    // CSP の nonce を &lt;style&gt; に付ける
+  interval: 20000,       // 表示を見直す間隔（ミリ秒）
+  holidayEstimate: true, // 公表データのない年は祝日を計算する
+  onChange: function (status, el) { /* 状態が変わったとき */ }
+};
+&lt;/script&gt;
+&lt;script src="hoursdock.min.js" defer&gt;&lt;/script&gt;</code></pre>
+
+<h2 id="status">状態の種類</h2>
+<p>表示中の要素には <code>data-status</code> 属性が付くので、CSS で状態ごとに見た目を変えられます。</p>
+<div class="table-wrap"><table class="ref">
+<thead><tr><th>status</th><th>医院（clinic）</th><th>店舗（shop）</th><th>事務所（office）</th><th>補足の例</th></tr></thead>
+<tbody>
+<tr><td><code>open</code></td><td>診療中</td><td>営業中</td><td>受付中</td><td>受付は11:30まで</td></tr>
+<tr><td><code>last</code></td><td>受付終了</td><td>ラストオーダー終了</td><td>本日の受付終了</td><td>次の診療: 本日 16:00〜</td></tr>
+<tr><td><code>before</code></td><td>診療時間前</td><td>営業時間前</td><td>受付時間前</td><td>次の診療: 本日 9:00〜</td></tr>
+<tr><td><code>break</code></td><td>休憩時間中</td><td>休憩時間中</td><td>休憩時間中</td><td>次の診療: 本日 16:00〜</td></tr>
+<tr><td><code>after</code></td><td>本日の診療は終了しました</td><td>本日の営業は終了しました</td><td>本日の受付は終了しました</td><td>次の診療: 明日 12/24(木) 9:00〜</td></tr>
+<tr><td><code>closed</code></td><td>本日休診</td><td>本日定休日</td><td>本日休業</td><td>次の診療: 1/4(月) 9:00〜</td></tr>
+</tbody></table></div>
+<p><code>data-soon</code> を指定すると、終了間際は <code>status</code> が <code>open</code> のまま、要素に <code>data-soon</code> 属性が付き、補足が「まもなく受付終了（11:30まで）」に変わります。</p>
+
+<h2 id="holidays">祝日</h2>
+<ul>
+  <li>2026年・2027年は、内閣府が公表した「国民の祝日・休日」を内蔵しています。</li>
+  <li>それ以外の年（2022〜2099年）は、祝日法の規定（ハッピーマンデー、振替休日、国民の休日）と春分・秋分の日の近似式から計算します。年が変わっても止まりません。</li>
+  <li>計算した祝日で判定しているときは、コンソールに一度だけ案内を出し、<code>status().holidayEstimated</code> が <code>true</code> になります。</li>
+  <li>法律の改正や、春分・秋分の日の公表値との違いに備え、公表後は版を上げるか、公表データを追加してください。1年ぶん（10日以上）をまとめて追加した年は、計算を使わなくなります。</li>
+</ul>
+<pre><code>// 内閣府の CSV（syukujitsu.csv）の文字列、配列、オブジェクトのどれでも渡せる
+HoursDock.addHolidays({ '2028-01-10': '成人の日', '2028-02-11': '建国記念の日' /* ... */ });
+
+HoursDock.holidays(2028);         // { '2028-01-01': '元日', ... }
+HoursDock.holiday('2028-03-20');  // '春分の日'</code></pre>
+
+<h2 id="ics">.ics で休みを管理する</h2>
+<p>Google カレンダーや Outlook などで休診日を管理している場合は、そのカレンダーを書き出した .ics ファイルを読み込めます。件名に「休」を含む<strong>終日予定</strong>を休みとして扱い、件名を理由として表示します。</p>
+<pre><code>&lt;div data-hoursdock data-hours="..." data-closed="日祝" data-ics="/calendar/holidays.ics"&gt;&lt;/div&gt;</code></pre>
+<ul>
+  <li>.ics はサイトの中に置いてください。ほかのサイトの .ics は、そのサーバーが CORS を許可していないと読めません。</li>
+  <li>繰り返し予定（RRULE）、時刻のある予定、取り消し済み（STATUS:CANCELLED）の予定は読みません。</li>
+  <li>読み込めなかったときは、要素に <code>data-ics-error</code> 属性が付き、コンソールに理由が出ます。</li>
+</ul>
+
+<h2 id="jsonld">構造化データ（検索エンジン向け）</h2>
+<p><code>data-jsonld</code> に基本情報を JSON で書くと、営業時間を足した schema.org の構造化データを <code>&lt;head&gt;</code> に入れます。第◯曜日・祝日・臨時休診などは、向こう60日ぶんを日付指定で書き出します。</p>
+<pre><code>&lt;div data-hoursdock data-hours="..." data-closed="..."
+     data-jsonld='{"@type":"MedicalClinic","name":"○○内科クリニック","telephone":"03-0000-0000"}'&gt;&lt;/div&gt;</code></pre>
+<div class="note"><p>JavaScript で入れた構造化データも Google は読み取りますが、確実にしたい場合は <code>HoursDock.create(...).jsonLd({...})</code> の結果を HTML に直接書いてください。</p></div>
+
+<h2 id="style">見た目を変える</h2>
+<p>色は CSS 変数で変えられます。サイトの CSS に書いてください。</p>
+<pre><code>.hoursdock, .hoursdock-table, .hoursdock-cal, .hoursdock-notice {
+  --hoursdock-open: #0b7a4b;   /* 診療中 */
+  --hoursdock-pause: #9a5b00;  /* 受付終了・休憩・まもなく */
+  --hoursdock-off: #5f6b7a;    /* 時間外・休診 */
+  --hoursdock-line: #c9d1da;   /* 表の線 */
+  --hoursdock-head: rgba(127,140,155,.15); /* 表の見出し */
+  --hoursdock-today: rgba(240,165,0,.2);   /* 時間表の今日の列 */
+  --hoursdock-closed: rgba(95,107,122,.16); /* カレンダーの休み */
+  --hoursdock-half: rgba(154,91,0,.12);     /* カレンダーの午前のみ・午後のみ */
+  --hoursdock-sun: #d0393b; --hoursdock-sat: #2a6fdb;
+  --hoursdock-alert: #c0392b;  /* お知らせの休み */
+}
+
+/* 状態ごとの見た目 */
+.hoursdock[data-status="closed"] .hoursdock-badge { background: #b3261e; }
+.hoursdock[data-soon] .hoursdock-badge { animation: blink 1s 3; }</code></pre>
+<p>主なクラス名: <code>.hoursdock</code>（状態の要素） / <code>.hoursdock-badge</code> / <code>.hoursdock-detail</code> / <code>.hoursdock-table</code> / <code>.hoursdock-cal</code> / <code>.hoursdock-notice</code>。標準の CSS は <code>&lt;head&gt;</code> の先頭に入るので、サイトの CSS で上書きできます。</p>
+
+<h2 id="labels">文言を変える</h2>
+<p><code>data-labels</code> に JSON で、変えたい文言だけを書きます。<code>{time}</code> <code>{date}</code> <code>{days}</code> <code>{y}</code> <code>{m}</code> は表示時に置き換わります。</p>
+<pre><code>&lt;div data-hoursdock data-hours="..."
+     data-labels='{"open":"ただいま受付中","closed":"本日はお休みです","lastUntil":"最終受付 {time}"}'&gt;&lt;/div&gt;</code></pre>
+<div class="table-wrap"><table class="ref">
+<thead><tr><th>キー</th><th>医院の既定値</th><th>使われる場所</th></tr></thead>
+<tbody>
+<tr><td><code>open</code> <code>last</code> <code>before</code> <code>break</code> <code>after</code> <code>closed</code></td><td>診療中 / 受付終了 / …</td><td>状態の表示</td></tr>
+<tr><td><code>lastUntil</code></td><td>受付は{time}まで</td><td>受付終了がある時間帯の補足</td></tr>
+<tr><td><code>closeUntil</code></td><td>{time}まで診療</td><td>受付終了がない時間帯の補足</td></tr>
+<tr><td><code>next</code></td><td>次の診療: {date} {time}〜</td><td>時間外の補足</td></tr>
+<tr><td><code>soon</code></td><td>まもなく受付終了（{time}まで）</td><td><code>data-soon</code> の補足</td></tr>
+<tr><td><code>colTime</code> <code>mark</code> <code>part</code> <code>none</code> <code>lastNote</code></td><td>診療時間 / ○ / △ / 休 / 受付{time}まで</td><td>時間表</td></tr>
+<tr><td><code>dayOpen</code> <code>dayClosed</code> <code>noticeEmpty</code></td><td>診療 / 休診 / この先{days}日間は、通常どおり診療します</td><td>お知らせ</td></tr>
+<tr><td><code>am</code> <code>pm</code> <code>calTitle</code> <code>prevMonth</code> <code>nextMonth</code> <code>legendOpen</code> <code>legendAm</code> <code>legendPm</code> <code>legendClosed</code></td><td>午前 / 午後 / {y}年{m}月 / …</td><td>カレンダー</td></tr>
+</tbody></table></div>
+
+<h2 id="api">JavaScript API</h2>
+<pre><code>// 判定だけ使う（画面なし。Node.js でも動く）
+const s = HoursDock.create({ hours: '平日 9:00-18:00/17:30', closed: '土日祝, 第3水曜' });
+
+s.status();                 // いまの状態（下の表）
+s.status(new Date('2026-12-23T10:00:00+09:00'));  // 指定した時刻の状態
+s.day('2026-12-23');        // その日の時間 { date, weekday, holiday, times, reason, special, irregular }
+s.upcoming(30);             // この先30日の臨時休診・祝日・臨時診療
+s.month(2026, 12);          // 月の一覧（カレンダー用）
+s.table();                  // 週間の時間表のデータ
+s.jsonLd({ '@type': 'MedicalClinic', name: '○○医院' });  // 構造化データ
+
+// 表示
+HoursDock.init();                     // data-hoursdock の要素を探して表示（autoInit: false のとき）
+HoursDock.init(document.querySelector('#area'));  // 後から足した部分だけ
+const dock = HoursDock.mount(el, { hours: '毎日 10:00-20:00', preset: 'shop' });
+dock.refresh();  dock.destroy();
+
+// その他
+HoursDock.validate({ hours: '月 9:00-12:00' });  // { ok, errors, warnings } 書き間違いの確認
+HoursDock.addHolidays(csvText);       // 祝日の追加
+HoursDock.holidays(2028);             // 祝日の一覧
+HoursDock.version;                    // '1.1.0'
+
+// 状態が変わったときのイベント
+document.addEventListener('hoursdock:change', e =&gt; console.log(e.detail.status, e.target));</code></pre>
+<h3>status() の戻り値</h3>
+<div class="table-wrap"><table class="ref">
+<thead><tr><th>項目</th><th>内容</th></tr></thead>
+<tbody>
+<tr><td><code>status</code></td><td><code>open</code> / <code>last</code> / <code>before</code> / <code>break</code> / <code>after</code> / <code>closed</code></td></tr>
+<tr><td><code>isOpen</code></td><td>いま受付できるか</td></tr>
+<tr><td><code>soon</code></td><td>受付終了が近いか（<code>soon</code> を指定したときだけ）</td></tr>
+<tr><td><code>label</code> / <code>detail</code></td><td>表示する文言と補足</td></tr>
+<tr><td><code>closesAt</code> / <code>lastAt</code></td><td>いまの時間帯の終了・受付終了（例: <code>19:00</code>、<code>翌2:00</code>）</td></tr>
+<tr><td><code>next</code></td><td>次に開く日時 <code>{ date, time, days }</code>。開いていれば <code>null</code></td></tr>
+<tr><td><code>date</code> / <code>weekday</code> / <code>holiday</code> / <code>reason</code> / <code>special</code></td><td>日本時間の日付、曜日、祝日名、休みの理由、日付指定の日か</td></tr>
+<tr><td><code>holidayDataMissing</code> / <code>holidayEstimated</code></td><td>祝日の公表データがない日か / 計算した祝日で判定しているか</td></tr>
+</tbody></table></div>
+
+<h2 id="csp">CSP（コンテンツ セキュリティ ポリシー）がある環境</h2>
+<p>HoursDock は標準の CSS を <code>&lt;style&gt;</code> 要素で入れます。<code>style-src</code> に <code>'unsafe-inline'</code> を含まない CSP ではこれがブロックされるので、次のどちらかにしてください。</p>
+<ul>
+  <li><code>hoursdock.css</code> を <code>&lt;link&gt;</code> で読み込み、<code>HOURSDOCK_CONFIG.css = false</code> で自動挿入を止める（設定は外部の .js ファイルに書く）</li>
+  <li><code>HOURSDOCK_CONFIG.cssNonce</code> にページの nonce を渡す</li>
+</ul>
+<p>HoursDock 自体は <code>eval</code> やインラインのイベント属性を使わず、表示する文字はすべてテキストとして入れます（設定に HTML を書いても、タグとしては解釈されません）。</p>
+
+<h2 id="trouble">うまく動かないとき</h2>
+<details><summary>何も表示されない</summary>
+  <p>ブラウザの開発者ツール（F12）のコンソールを開いてください。書き間違いがあると「HoursDock: 時間の指定を読み取れません: …」のように理由が出ます。要素にも <code>data-hoursdock-error</code> 属性で理由が付きます。</p>
+  <p>script タグのパスが正しいか、<code>defer</code> を付けているか（または <code>&lt;/body&gt;</code> の直前に置いているか）も確認してください。</p></details>
+<details><summary>後から追加した要素が表示されない</summary>
+  <p>自動の表示は、読み込み時にあった要素だけが対象です。要素を足した後に <code>HoursDock.init(足した範囲)</code> を呼んでください。</p></details>
+<details><summary>祝日なのに診療中になる・ならない</summary>
+  <p><code>data-closed</code> に <code>祝</code> があるか、<code>data-holidays="normal"</code> になっていないかを確認してください。祝日だけ時間が違う場合は <code>data-hours</code> に <code>祝 9:00-12:00</code> のように書きます。</p></details>
+<details><summary>.ics の休みが反映されない</summary>
+  <p>終日予定か、件名に「休」（<code>data-ics-match</code> の語）を含むか、ファイルを同じサイトに置いているかを確認してください。<code>file://</code> で開いたページからは読み込めません。</p></details>
+<details><summary>時刻がずれる</summary>
+  <p>HoursDock は端末の時計を日本時間に直して判定します。端末の時計そのものがずれている場合は、表示もずれます。</p></details>
+
+<h2 id="env">動作環境・制限</h2>
+<ul>
+  <li>Chrome・Edge・Firefox・Safari の最近の版。Internet Explorer では動きません。Node.js は 18 以降。</li>
+  <li>判定は日本時間に固定です。ほかの国の時間帯には対応していません。</li>
+  <li>表示は20秒ごと（<code>interval</code>）と、タブを開き直したときに見直します。</li>
+  <li>急な休診は自動では分かりません。<code>data-closed</code> の更新か .ics で反映してください。</li>
+</ul>
+</main>
+</div>
+
+<footer class="site-foot">
+  <div class="w"><p>HoursDock — BSD 3-Clause License / 制作: <a href="https://monou.jp">門王</a> / <a href="https://github.com/monou-jp/hoursdock">GitHub</a> / <a href="https://github.com/monou-jp/hoursdock/blob/main/CHANGELOG.md">変更履歴</a></p></div>
+</footer>
+</body>
+</html>

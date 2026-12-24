@@ -1,0 +1,6 @@
+/* スクリーンショット用ページの共通スタイル */
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { color: #1b2a36; background: #fff; font: 20px/1.6 "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI", Meiryo, sans-serif; color-scheme: light; }
+.frame { width: 960px; height: 600px; padding: 36px 40px; overflow: hidden; }
+.cap { font-size: 15px; color: #526371; margin: 0 0 14px; }

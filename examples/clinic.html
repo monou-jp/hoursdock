@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>医院のページ | HoursDock サンプル</title>
+<link rel="stylesheet" href="style.css">
+<script src="../dist/hoursdock.js" defer></script>
+</head>
+<body>
+<main>
+  <p class="back"><a href="./">← サンプル集</a></p>
+  <h1>○○内科クリニック（サンプル）</h1>
+
+  <!-- 1. いまの状態。設定はこの要素に書き、下の表示は data-from で使い回す -->
+  <div id="clinic" data-hoursdock
+       data-hours="月火水金 9:00-12:00/11:30, 16:00-19:00/18:30; 木土 9:00-12:00/11:30"
+       data-closed="日祝, 第2土曜, 12/29-1/3(年末年始), 8/13-8/15(お盆)"
+       data-open="2026-12-30 9:00-11:00(臨時診療)"
+       data-soon="30"
+       data-jsonld='{"@type":"MedicalClinic","name":"○○内科クリニック","telephone":"03-0000-0000"}'></div>
+
+  <h2>診療時間</h2>
+  <div data-hoursdock="table" data-from="#clinic"></div>
+
+  <h2>休診日カレンダー</h2>
+  <div data-hoursdock="calendar" data-from="#clinic"></div>
+
+  <h2>お知らせ（この先60日）</h2>
+  <div data-hoursdock="notice" data-from="#clinic" data-days="60"></div>
+
+  <h2>この例のポイント</h2>
+  <ul>
+    <li>設定は最初の要素だけに書き、ほかの表示は <code>data-from="#clinic"</code> で使い回しています。</li>
+    <li><code>data-soon="30"</code> で、受付終了の30分前から「まもなく受付終了」に変わります。</li>
+    <li><code>data-jsonld</code> で、検索エンジン向けの構造化データを <code>&lt;head&gt;</code> に入れます。開発者ツールで確認できます。</li>
+  </ul>
+</main>
+</body>
+</html>

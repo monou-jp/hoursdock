@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>事務所のページ | HoursDock サンプル</title>
+<link rel="stylesheet" href="style.css">
+<script src="../dist/hoursdock.js" defer></script>
+</head>
+<body>
+<main>
+  <p class="back"><a href="./">← サンプル集</a></p>
+  <h1>○○行政書士事務所（サンプル）</h1>
+
+  <!-- 文言は data-labels（JSON）で一部だけ変えられる -->
+  <div id="office" data-hoursdock data-preset="office"
+       data-hours="平日 9:00-12:00, 13:00-17:30/17:00"
+       data-closed="土日祝, 最終金曜(研修日), 12/28-1/4(年末年始)"
+       data-labels='{"open":"電話受付中","closed":"本日はお休みです"}'></div>
+
+  <h2>受付時間</h2>
+  <div data-hoursdock="table" data-from="#office"></div>
+
+  <h2>カレンダー（月曜始まり）</h2>
+  <div data-hoursdock="calendar" data-from="#office" data-week-start="mon"></div>
+</main>
+</body>
+</html>

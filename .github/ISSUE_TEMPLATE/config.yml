@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 使い方のマニュアル
+    url: https://monou-jp.github.io/hoursdock/guide.html
+    about: 書き方や設定の一覧はこちら
+  - name: 脆弱性の報告
+    url: https://github.com/monou-jp/hoursdock/security/advisories/new
+    about: セキュリティ上の問題は公開の Issue ではなく、こちらから非公開で報告してください

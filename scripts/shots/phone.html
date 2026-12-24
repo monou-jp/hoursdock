@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>phone</title>
+<link rel="stylesheet" href="shot.css">
+<style>
+  .frame { background: linear-gradient(135deg, #e8f2f6, #f6f9fb); display: flex; align-items: center; justify-content: center; gap: 56px; padding: 0 40px; }
+  .phone { width: 300px; height: 560px; border-radius: 42px; background: #111; padding: 12px; box-shadow: 0 24px 50px rgba(16, 37, 54, .28); margin-top: 60px; flex: none; }
+  .screen { width: 100%; height: 100%; border-radius: 32px; background: #fff; overflow: hidden; font-size: 14px; }
+  .bar { height: 30px; display: flex; justify-content: space-between; align-items: center; padding: 0 22px; font-size: 12px; font-weight: 700; }
+  .site { background: #0b5c7a; color: #fff; padding: 12px 16px; font-weight: 700; font-size: 15px; }
+  .body { padding: 14px 16px; }
+  .body h3 { font-size: 14px; margin: 14px 0 6px; color: #526371; }
+  .hoursdock { font-size: 15px; }
+  .hoursdock-notice { font-size: 13px; }
+  .hoursdock-notice li { padding: .3em 0; }
+  .hrs { display: grid; grid-template-columns: 5em 1fr; gap: 2px 8px; margin: 0; font-size: 13px; }
+  .hrs dt { font-weight: 700; } .hrs dd { margin: 0; }
+  .side { max-width: 420px; }
+  .side h2 { font-size: 28px; margin: 0 0 12px; line-height: 1.45; }
+  .side p { font-size: 18px; color: #3b4c59; margin: 0 0 10px; }
+</style>
+<script>window.HOURSDOCK_CONFIG = { now: function () { return new Date('2026-12-23T11:10:00+09:00'); } };</script>
+<script src="../../dist/hoursdock.js" defer></script>
+</head>
+<body>
+<div class="frame">
+  <div class="phone"><div class="screen">
+    <div class="bar"><span>11:10</span><span>5G ▮▮▮</span></div>
+    <div class="site">○○内科クリニック</div>
+    <div class="body">
+      <div id="c" data-hoursdock
+           data-hours="月火水金 9:00-12:00/11:30, 16:00-19:00/18:30; 木土 9:00-12:00/11:30"
+           data-closed="日祝, 第2土曜, 12/29-1/3(年末年始)"
+           data-open="2026-12-30 9:00-11:00(臨時診療)"
+           data-soon="30"></div>
+      <h3>お知らせ</h3>
+      <div data-hoursdock="notice" data-from="#c" data-days="45"></div>
+      <h3>診療時間</h3>
+      <dl class="hrs"><dt>月火水金</dt><dd>9:00〜12:00 / 16:00〜19:00</dd><dt>木・土</dt><dd>9:00〜12:00</dd><dt>休診日</dt><dd>日・祝・第2土曜</dd></dl>
+    </div>
+  </div></div>
+  <div class="side">
+    <h2>見る人が知りたいのは<br>「いま開いているか」</h2>
+    <p>受付終了の30分前からは「まもなく受付終了」に。</p>
+    <p>年末年始や臨時診療のお知らせも、同じ設定から自動で並びます。</p>
+  </div>
+</div>
+</body>
+</html>

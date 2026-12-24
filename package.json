@@ -1,20 +1,56 @@
 {
   "name": "hoursdock",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "「診療中」「受付終了」「本日休診」を自動で切り替える表示ライブラリ",
-  "main": "hoursdock.js",
-  "unpkg": "hoursdock.min.js",
-  "jsdelivr": "hoursdock.min.js",
-  "files": [
-    "hoursdock.js",
-    "hoursdock.min.js"
+  "keywords": [
+    "business-hours",
+    "opening-hours",
+    "clinic",
+    "japanese",
+    "holiday",
+    "schema-org",
+    "診療時間",
+    "営業時間",
+    "祝日"
   ],
+  "main": "dist/hoursdock.js",
+  "types": "types/hoursdock.d.ts",
+  "unpkg": "dist/hoursdock.min.js",
+  "jsdelivr": "dist/hoursdock.min.js",
+  "style": "dist/hoursdock.css",
+  "exports": {
+    ".": {
+      "types": "./types/hoursdock.d.ts",
+      "default": "./dist/hoursdock.js"
+    },
+    "./min": "./dist/hoursdock.min.js",
+    "./css": "./dist/hoursdock.css",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist/",
+    "types/"
+  ],
+  "sideEffects": true,
+  "engines": {
+    "node": ">=18"
+  },
   "scripts": {
-    "test": "node --test"
+    "build": "node scripts/build.mjs",
+    "test": "node --test",
+    "check": "npm run build && npm test && git diff --exit-code -- dist docs/hoursdock.js docs/hoursdock.min.js docs/hoursdock.css",
+    "screenshots": "node scripts/screenshots.mjs",
+    "serve": "node scripts/serve.mjs"
+  },
+  "devDependencies": {
+    "terser": "5.36.0"
   },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/monou-jp/hoursdock.git"
+  },
+  "bugs": {
+    "url": "https://github.com/monou-jp/hoursdock/issues"
   },
   "homepage": "https://monou-jp.github.io/hoursdock/",
   "author": "門王 (https://monou.jp)",

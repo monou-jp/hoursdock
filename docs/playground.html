@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>設定を作る | HoursDock</title>
+<meta name="description" content="診療時間と休みを入力すると、HoursDock の表示をその場で確認し、貼り付け用の HTML を作れます。">
+<link rel="canonical" href="https://monou-jp.github.io/hoursdock/playground.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0b5c7a">
+<meta property="og:title" content="設定を作る | HoursDock">
+<meta property="og:image" content="https://monou-jp.github.io/hoursdock/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/site.js"></script>
+<script>window.HOURSDOCK_CONFIG = { autoInit: false, now: function () { return window.HDSite.now(); }, interval: 1000 };</script>
+<script src="hoursdock.min.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">本文へ移動</a>
+<header class="site-head">
+  <div class="w">
+    <a class="logo" href="./"><img src="img/logo.svg" alt="" width="28" height="28">HoursDock</a>
+    <nav class="site-nav" aria-label="サイト内">
+      <a href="./">トップ</a>
+      <a href="guide.html">マニュアル</a>
+      <a href="playground.html" aria-current="page">設定を作る</a>
+      <a href="https://github.com/monou-jp/hoursdock">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<div class="w" style="padding-top:2rem">
+  <h1 style="margin:0 0 .4rem;font-size:clamp(1.7rem,1.3rem + 1.6vw,2.2rem)">設定を作る</h1>
+  <p class="lead">時間と休みを入力すると、右側に表示がすぐ出ます。できあがった HTML をコピーして、サイトに貼り付けてください。入力した内容はこのブラウザの外には送られません。</p>
+  <div class="presets" role="group" aria-label="ひな形">
+    <span class="muted" style="align-self:center">ひな形:</span>
+    <button type="button" class="ctl-btn" data-preset-fill="clinic">内科・歯科（2部制）</button>
+    <button type="button" class="ctl-btn" data-preset-fill="shop">居酒屋（深夜営業）</button>
+    <button type="button" class="ctl-btn" data-preset-fill="cafe">カフェ（祝日も営業）</button>
+    <button type="button" class="ctl-btn" data-preset-fill="office">事務所（平日のみ）</button>
+  </div>
+</div>
+
+<div class="w pg">
+  <form id="f" novalidate>
+    <label for="hours">時間（data-hours）
+      <span class="hint">例: <code>月火水金 9:00-12:00/11:30, 16:00-19:00/18:30; 木土 9:00-12:00/11:30</code>。<code>/</code> の後ろは受付終了、<code>;</code> か改行で曜日の組を区切ります。</span>
+      <textarea id="hours" name="hours" rows="3" aria-describedby="err-hours"></textarea>
+    </label>
+    <label for="closed">休み（data-closed）
+      <span class="hint">例: <code>日祝, 第2土曜, 最終金曜, 12/29-1/3(年末年始), 2027-01-15(学会)</code></span>
+      <textarea id="closed" name="closed" rows="2" aria-describedby="err-closed"></textarea>
+    </label>
+    <label for="open">臨時の時間（data-open）
+      <span class="hint">例: <code>2026-12-30 9:00-11:00(臨時診療)</code>。複数は <code>;</code> で区切ります。</span>
+      <textarea id="open" name="open" rows="2" aria-describedby="err-open"></textarea>
+    </label>
+    <div class="row">
+      <label for="preset">文言の種類
+        <select id="preset" name="preset">
+          <option value="clinic">医院（診療中・本日休診）</option>
+          <option value="shop">店舗（営業中・本日定休日）</option>
+          <option value="office">事務所（受付中・本日休業）</option>
+        </select>
+      </label>
+      <label for="holidays">祝日
+        <select id="holidays" name="holidays">
+          <option value="closed">休み</option>
+          <option value="normal">曜日どおり開ける</option>
+        </select>
+      </label>
+      <label for="soon">「まもなく」の表示
+        <select id="soon" name="soon">
+          <option value="0">出さない</option>
+          <option value="15">15分前から</option>
+          <option value="30">30分前から</option>
+          <option value="60">60分前から</option>
+        </select>
+      </label>
+    </div>
+    <fieldset style="border:1px solid var(--line);border-radius:.5rem;padding:.6rem 1rem">
+      <legend style="font-weight:700;padding:0 .3rem">出す表示</legend>
+      <label style="display:inline-flex;gap:.4rem;font-weight:400;margin-right:1rem"><input type="checkbox" name="view" value="badge" checked>いまの状態</label>
+      <label style="display:inline-flex;gap:.4rem;font-weight:400;margin-right:1rem"><input type="checkbox" name="view" value="table" checked>時間表</label>
+      <label style="display:inline-flex;gap:.4rem;font-weight:400;margin-right:1rem"><input type="checkbox" name="view" value="calendar">カレンダー</label>
+      <label style="display:inline-flex;gap:.4rem;font-weight:400"><input type="checkbox" name="view" value="notice">お知らせ</label>
+    </fieldset>
+    <div class="row">
+      <label for="name">施設名（構造化データ用・任意）
+        <input type="text" id="name" name="name" placeholder="○○内科クリニック">
+      </label>
+      <label for="type">施設の種類
+        <select id="type" name="type">
+          <option value="MedicalClinic">診療所（MedicalClinic）</option>
+          <option value="Dentist">歯科（Dentist）</option>
+          <option value="Restaurant">飲食店（Restaurant）</option>
+          <option value="Store">店舗（Store）</option>
+          <option value="LocalBusiness">その他（LocalBusiness）</option>
+        </select>
+      </label>
+    </div>
+    <div aria-live="polite">
+      <ul class="errors" id="errors"></ul>
+      <p class="ok" id="ok" hidden>書き方に問題はありません。</p>
+    </div>
+  </form>
+
+  <div class="pg-out">
+    <div class="box">
+      <h2>表示の確認</h2>
+      <div class="demo-ctl">
+        <label>確認したい日時（日本時間）<input type="datetime-local" id="demo-time" value=""></label>
+        <button type="button" class="ctl-btn" id="demo-real">いまの日時にする</button>
+      </div>
+      <div id="preview" style="display:grid;gap:1.2rem"></div>
+    </div>
+    <div class="box">
+      <h2>貼り付ける HTML</h2>
+      <pre><code id="code"></code></pre>
+      <p class="muted" style="font-size:.9rem;margin:0">CDN を使わない場合は、script の src を、サイトに置いた hoursdock.min.js の場所に変えてください。<a href="#" id="share">この設定の URL をコピー</a></p>
+    </div>
+  </div>
+</div>
+</main>
+
+<footer class="site-foot">
+  <div class="w"><p>HoursDock — BSD 3-Clause License / 制作: <a href="https://monou.jp">門王</a> / <a href="https://github.com/monou-jp/hoursdock">GitHub</a></p></div>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  'use strict';
+  var VERSION = HoursDock.version;
+  var form = document.getElementById('f'), preview = document.getElementById('preview'), code = document.getElementById('code');
+  var errorsEl = document.getElementById('errors'), okEl = document.getElementById('ok');
+  var docks = [], timer = null;
+  var FILL = {
+    clinic: { hours: '月火水金 9:00-12:00/11:30, 16:00-19:00/18:30; 木土 9:00-12:00/11:30', closed: '日祝, 第2土曜, 12/29-1/3(年末年始)', open: '', preset: 'clinic', holidays: 'closed', soon: '30', type: 'MedicalClinic', views: ['badge', 'table', 'calendar', 'notice'] },
+    shop: { hours: '月-木 17:00-24:00/23:30; 金土 17:00-2:00/1:30', closed: '日, 12/31-1/3(年末年始)', open: '', preset: 'shop', holidays: 'normal', soon: '30', type: 'Restaurant', views: ['badge', 'table'] },
+    cafe: { hours: '毎日 8:00-20:00/19:30', closed: '第3火曜, 1/1-1/2(年始)', open: '', preset: 'shop', holidays: 'normal', soon: '0', type: 'Restaurant', views: ['badge', 'calendar'] },
+    office: { hours: '平日 9:00-12:00, 13:00-17:30/17:00', closed: '土日祝, 最終金曜(研修日), 12/28-1/4(年末年始)', open: '', preset: 'office', holidays: 'closed', soon: '0', type: 'LocalBusiness', views: ['badge', 'table', 'notice'] }
+  };
+
+  function val(n) { return form.elements[n].value; }
+  function views() { return Array.prototype.filter.call(form.elements.view, function (c) { return c.checked; }).map(function (c) { return c.value; }); }
+  function opts() {
+    return { hours: val('hours'), closed: val('closed'), open: val('open'), preset: val('preset'), holidays: val('holidays'), soon: +val('soon') };
+  }
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;'); }
+  function escSingle(s) { return String(s).replace(/&/g, '&amp;').replace(/'/g, '&#39;').replace(/</g, '&lt;'); }
+  function oneLine(s) { return String(s).trim().replace(/\s*\n\s*/g, '; '); }
+
+  function fill(p) {
+    ['hours', 'closed', 'open', 'preset', 'holidays', 'soon', 'type'].forEach(function (k) { if (p[k] != null) form.elements[k].value = p[k]; });
+    if (p.name != null) form.elements.name.value = p.name;
+    if (p.views) Array.prototype.forEach.call(form.elements.view, function (c) { c.checked = p.views.indexOf(c.value) >= 0; });
+  }
+
+  function buildCode(o, vs) {
+    var attrs = ['data-hours="' + esc(oneLine(o.hours)) + '"'];
+    if (o.closed.trim()) attrs.push('data-closed="' + esc(oneLine(o.closed)) + '"');
+    if (o.open.trim()) attrs.push('data-open="' + esc(oneLine(o.open)) + '"');
+    if (o.preset !== 'clinic') attrs.push('data-preset="' + o.preset + '"');
+    if (o.holidays !== 'closed') attrs.push('data-holidays="' + o.holidays + '"');
+    if (o.soon) attrs.push('data-soon="' + o.soon + '"');
+    var name = val('name').trim();
+    if (name) attrs.push("data-jsonld='" + escSingle(JSON.stringify({ '@type': val('type'), name: name })) + "'");
+    var first = vs[0] || 'badge', lines = [];
+    lines.push('<script src="https://cdn.jsdelivr.net/gh/monou-jp/hoursdock@' + VERSION + '/dist/hoursdock.min.js" defer><\/script>', '');
+    lines.push('<div id="hoursdock" data-hoursdock' + (first === 'badge' ? '' : '="' + first + '"') + '\n     ' + attrs.join('\n     ') + '></div>');
+    vs.slice(1).forEach(function (v) { lines.push('<div data-hoursdock="' + v + '" data-from="#hoursdock"></div>'); });
+    return lines.join('\n');
+  }
+
+  function update() {
+    var o = opts(), vs = views(), r = HoursDock.validate(o);
+    ['hours', 'closed', 'open'].forEach(function (k) { form.elements[k].removeAttribute('aria-invalid'); });
+    errorsEl.textContent = '';
+    r.errors.concat(r.warnings).forEach(function (e) {
+      var li = document.createElement('li');
+      li.textContent = e.message.replace(/^HoursDock: /, '');
+      errorsEl.appendChild(li);
+      if (form.elements[e.field]) form.elements[e.field].setAttribute('aria-invalid', 'true');
+    });
+    okEl.hidden = !(r.ok && !r.warnings.length);
+    if (!r.ok) return;
+
+    docks.forEach(function (d) { d.destroy(); });
+    docks = [];
+    preview.textContent = '';
+    (vs.length ? vs : ['badge']).forEach(function (v) {
+      var el = document.createElement('div');
+      el.setAttribute('data-hoursdock', v);
+      preview.appendChild(el);
+      try { docks.push(HoursDock.mount(el, o)); } catch (e) { el.textContent = e.message; }
+    });
+    code.textContent = buildCode(o, vs);
+    save(o, vs);
+  }
+
+  // 設定を URL の # に入れて共有できるようにする
+  function save(o, vs) {
+    var p = new URLSearchParams();
+    ['hours', 'closed', 'open', 'preset', 'holidays', 'soon'].forEach(function (k) { if (String(o[k])) p.set(k, o[k]); });
+    p.set('views', vs.join(','));
+    if (val('name')) { p.set('name', val('name')); p.set('type', val('type')); }
+    history.replaceState(null, '', '#' + p.toString());
+  }
+  function load() {
+    if (location.hash.length < 2) return false;
+    var p = new URLSearchParams(location.hash.slice(1)), o = {};
+    ['hours', 'closed', 'open', 'preset', 'holidays', 'soon', 'name', 'type'].forEach(function (k) { if (p.has(k)) o[k] = p.get(k); });
+    if (p.has('views')) o.views = p.get('views').split(',');
+    // 選択肢にない値は使わない
+    ['preset', 'holidays', 'soon', 'type'].forEach(function (k) {
+      if (o[k] != null && !Array.prototype.some.call(form.elements[k].options, function (x) { return x.value === o[k]; })) delete o[k];
+    });
+    fill(o);
+    return true;
+  }
+
+  form.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(update, 250); });
+  form.addEventListener('submit', function (e) { e.preventDefault(); });
+  document.querySelectorAll('[data-preset-fill]').forEach(function (b) {
+    b.addEventListener('click', function () { form.elements.name.value = ''; fill(FILL[b.getAttribute('data-preset-fill')]); update(); });
+  });
+  document.getElementById('share').addEventListener('click', function (e) {
+    e.preventDefault();
+    var a = e.currentTarget;
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(location.href).then(function () { a.textContent = 'URL をコピーしました'; });
+    else a.textContent = 'アドレスバーの URL をコピーしてください';
+  });
+
+  // 日時の初期値は「いま」
+  document.getElementById('demo-time').value = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 16);
+  if (!load()) fill(FILL.clinic);
+  update();
+});
+</script>
+</body>
+</html>

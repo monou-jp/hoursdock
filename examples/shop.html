@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>飲食店のページ | HoursDock サンプル</title>
+<link rel="stylesheet" href="style.css">
+<script src="../dist/hoursdock.js" defer></script>
+<style>
+  /* 色は CSS 変数で変えられる */
+  .bar { --hoursdock-open: #7b2cbf; --hoursdock-pause: #9a5b00; }
+</style>
+</head>
+<body>
+<main>
+  <p class="back"><a href="./">← サンプル集</a></p>
+  <h1>居酒屋 ○○（サンプル）</h1>
+
+  <!-- 金土は深夜2時まで（ラストオーダー1:30）。祝日も曜日どおり営業 -->
+  <div id="bar" class="bar" data-hoursdock data-preset="shop" data-holidays="normal"
+       data-hours="月-木 17:00-24:00/23:30; 金土 17:00-2:00/1:30; 日 12:00-14:00/13:30, 17:00-22:00/21:30"
+       data-closed="第3月曜, 12/31-1/2(年末年始)"
+       data-soon="30"></div>
+
+  <h2>営業時間</h2>
+  <div data-hoursdock="table" data-from="#bar"></div>
+
+  <h2>営業カレンダー</h2>
+  <div data-hoursdock="calendar" data-from="#bar"></div>
+</main>
+</body>
+</html>

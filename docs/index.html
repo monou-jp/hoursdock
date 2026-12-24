@@ -1,71 +1,295 @@
 <!DOCTYPE html>
-<html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>HoursDock | 「診療中」「受付終了」「本日休診」を自動で切り替える表示ライブラリ</title><meta name="description" content="診療時間を日本語で書くだけで、いまの状態と次の診療時間を表示します。午前・午後の2部制、受付終了、第2・第4土曜、祝日、臨時休診に対応しています。"><link rel="canonical" href="https://monou-jp.github.io/hoursdock/">
-<meta property="og:type" content="website"><meta property="og:title" content="HoursDock | 「診療中」「受付終了」「本日休診」を自動で切り替える表示ライブラリ"><meta property="og:description" content="診療時間を日本語で書くだけで、いまの状態と次の診療時間を表示します。午前・午後の2部制、受付終了、第2・第4土曜、祝日、臨時休診に対応しています。"><meta property="og:url" content="https://monou-jp.github.io/hoursdock/"><meta property="og:image" content="https://monou-jp.github.io/hoursdock/img/og.png"><meta name="twitter:card" content="summary_large_image">
-<style>
-:root{--ink:#1b2a36;--sub:#526371;--line:#d3dbe2;--soft:#f3f6f8;--key:#0b5c7a}*{box-sizing:border-box}html{scroll-padding-top:1rem}
-body{margin:0;color:var(--ink);background:#fff;font:16px/1.8 "Hiragino Sans","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif}.w{max-width:72rem;margin:0 auto;padding:0 1.25rem}
-.top{background:var(--key);color:#fff;padding:2.75rem 0 2.25rem}.top h1{margin:0;font:700 2.5rem/1.2 Consolas,Menlo,monospace}.top p{margin:.6rem 0 0;max-width:46em}.top .t{font-size:1.2rem;font-weight:700}.top .meta{font-size:.92rem;opacity:.9}.top nav{margin-top:1rem;display:flex;flex-wrap:wrap;gap:.4rem 1.4rem}.top a{color:#fff}
-.lay{display:grid;grid-template-columns:11rem minmax(0,1fr);gap:2.5rem}.toc{position:sticky;top:1rem;align-self:start;margin-top:3rem;display:flex;flex-direction:column;gap:.35rem;font-size:.95rem}.toc a,main a,footer a{color:var(--key)}.toc a{text-decoration:none}.toc a:hover{text-decoration:underline}
-h2{font-size:1.45rem;line-height:1.4;margin:3rem 0 .9rem}li{margin:.3rem 0}pre{margin:0;padding:.8rem 1rem;background:#16222c;color:#e8eef3;overflow:auto;border-radius:.45rem;font:.88rem/1.7 Consolas,Menlo,monospace}code{font-family:Consolas,Menlo,monospace}:not(pre)>code{background:var(--soft);padding:.1em .35em;border-radius:.25em;overflow-wrap:anywhere}
-.scroll,.shot{overflow-x:auto}.flow{width:100%;min-width:42rem;display:block}figure{margin:0 0 2rem}figcaption{font-weight:700;margin-bottom:.5rem}.shot img{display:block;max-width:100%;height:auto}
-dl{margin:0;border-top:1px solid var(--line)}dl div{display:grid;grid-template-columns:14rem 1fr;gap:1rem;padding:.65rem 0;border-bottom:1px solid var(--line)}dt{font-weight:700}dd{margin:0}.cmds p{margin:0 0 .3rem}.cmds>div{margin-bottom:1.1rem}
-footer{margin-top:4rem!important;padding-top:1.5rem!important;padding-bottom:2.5rem!important;border-top:1px solid var(--line);color:var(--sub)}a:focus-visible{outline:3px solid #f0a500;outline-offset:2px}
-@media(max-width:52rem){.lay{display:block}.toc{position:static;margin-top:1.5rem;flex-direction:row;flex-wrap:wrap;gap:.3rem 1rem}dl div{grid-template-columns:1fr;gap:0}.shot img{max-width:none;width:46rem}.top h1{font-size:2rem}}
-.demo{border:1px solid var(--line);border-radius:.5rem;margin:0 0 1.5rem;overflow:hidden}.demo>div{padding:1.25rem}.demo>.live{border-top:1px solid var(--line)}
-.demo p{margin:.2rem 0 .8rem}.demo>div>:last-child{margin-bottom:0}
-table{border-collapse:collapse;width:100%;font-size:.95rem;margin:0 0 1rem}th,td{border:1px solid var(--line);padding:.45rem .6rem;text-align:left;vertical-align:top}th{background:var(--soft)}
-.scroll{overflow-x:auto}.live label{display:block;margin:0 0 .8rem;font-weight:700}.live input:not([type=checkbox]):not([type=file]):not([type=hidden]):not(.warekiinput-pick),.live textarea,.live select{display:block;width:100%;max-width:26rem;font:inherit;padding:.45rem .6rem;border:1px solid #8a95a3;border-radius:.35rem;background:#fff;color:inherit}
-.live input,.live textarea,.live select{font-weight:400!important}.chips{margin-top:.9rem}.live textarea{max-width:none}.live fieldset{border:1px solid var(--line);border-radius:.35rem;margin:0 0 .8rem}.live fieldset label{display:inline-block;font-weight:400;margin-right:1rem}
-.live [aria-invalid=true]{border-color:#b3261e!important}
-.live>button,.live form>button,.ctl button,.chips button{font:inherit;padding:.4rem 1rem;border:1px solid var(--key);background:var(--key);color:#fff;border-radius:.35rem;cursor:pointer;margin:0 .3rem .4rem 0}.chips button,.ctl button{background:#fff;color:var(--key)}
-button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid #f0a500;outline-offset:2px}
-.ctl{display:flex;flex-wrap:wrap;gap:.3rem 1rem;align-items:end;margin-top:1rem!important}.ctl label{margin:0}.err{color:#b3261e;font-weight:700}
-output{display:block;white-space:pre-wrap;font-family:Consolas,Menlo,monospace;font-size:.9rem}
-.sheet{border:1px dashed var(--line);padding:1rem;margin-top:.8rem}
-.demo pre{border-radius:0}.start li{margin:.8rem 0}
-.demo h3{font-size:1.15rem;margin:0 0 .3rem}.demo .flow{min-width:0}.live .sheet button,.live li button{font:inherit;padding:.25rem .8rem;border:1px solid var(--key);background:#fff;color:var(--key);border-radius:.35rem;cursor:pointer}
-.top h1{font-family:inherit}.shot.js img{border:1px solid var(--line);border-radius:.5rem}.shot.js img{max-width:100%;width:auto}</style>
-<script>var fake=null;window.HOURSDOCK_CONFIG={now:function(){return fake||new Date();},interval:1000};
-document.addEventListener('DOMContentLoaded',function(){var t=document.getElementById('t');
-function set(v){fake=v?new Date(v+':00+09:00'):null;document.querySelectorAll('[data-hoursdock]').forEach(function(e){if(e.__hoursdock)e.__hoursdock.refresh();});}
-t.oninput=function(){set(t.value)};document.getElementById('real').onclick=function(){set('')};
-document.querySelectorAll('[data-t]').forEach(function(b){b.onclick=function(){t.value=b.dataset.t;set(t.value)}});setTimeout(function(){set(t.value)},50);});</script>
-<script src="hoursdock.js" defer></script></head><body>
-<header class="top"><div class="w"><h1>HoursDock</h1><p class="t">「診療中」「受付終了」「本日休診」を自動で切り替える表示ライブラリ</p><p>診療時間を日本語で書くだけで、いまの状態と次の診療時間を表示します。午前・午後の2部制、受付終了、第2・第4土曜、祝日、臨時休診に対応しています。</p><p class="meta">依存ライブラリなし / 1ファイル（圧縮版 約18KB） / BSD 3-Clause</p><nav><a href="#demo">この場で試す</a><a href="https://github.com/monou-jp/hoursdock">GitHub</a><a href="hoursdock.min.js" download>圧縮版をダウンロード</a></nav></div></header>
-<div class="w lay"><nav class="toc" aria-label="目次"><a href="#use">こんなときに</a><a href="#flow">使い方の流れ</a><a href="#demo">試す</a><a href="#screen">画面の例</a><a href="#feat">できること</a><a href="#start">導入のしかた</a><a href="#options">指定できる項目</a><a href="#api">JavaScript から使う</a><a href="#notes">注意点</a><a href="#env">動作環境</a></nav><main>
-<h2 id="use">こんなときに</h2><ul><li>「今日は何時まで？」という電話の問い合わせを減らしたい</li><li>祝日や第2土曜の休みを、毎回手で書き換えたくない</li><li>静的な HTML サイトに、診療時間表と「診療中」の表示を付けたい</li><li>夜まで営業する店で、ラストオーダーの時刻を案内したい</li></ul>
-<h2 id="flow">使い方の流れ</h2><div class="scroll"><img class="flow" src="img/flow.svg" alt="読み込む（hoursdock.js を置き、script を1行足す） → 時間を書く（診療時間と休みを、日本語で属性に書く） → 自動で切替（時刻・曜日・祝日に合わせて表示が変わる）"></div>
-<h2 id="demo">試す</h2><section class="demo"><div><h3>いまの状態</h3><p>日時を動かすと、受付終了・昼休み・休診の切り替わりを確認できます。</p></div><div class="live"><div id="now" data-hoursdock
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HoursDock | 「診療中」「受付終了」「本日休診」を自動で切り替える表示ライブラリ</title>
+<meta name="description" content="診療時間を日本語で書くだけで、いまの状態・週間の時間表・休診日カレンダー・臨時休診のお知らせを表示します。午前・午後の2部制、受付終了、第2・第4土曜、祝日、深夜営業に対応。依存ライブラリなし、サーバー不要。">
+<link rel="canonical" href="https://monou-jp.github.io/hoursdock/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0b5c7a">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="HoursDock">
+<meta property="og:title" content="HoursDock | 「診療中」「受付終了」「本日休診」を自動で切り替える表示ライブラリ">
+<meta property="og:description" content="診療時間を日本語で書くだけで、いまの状態と次の診療時間を自動で表示。祝日・第2土曜・臨時休診・深夜営業に対応。">
+<meta property="og:url" content="https://monou-jp.github.io/hoursdock/">
+<meta property="og:image" content="https://monou-jp.github.io/hoursdock/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/site.js"></script>
+<script>
+  // デモ用: 表示の基準時刻を「確認したい日時」に合わせる
+  window.HOURSDOCK_CONFIG = { now: function () { return window.HDSite.now(); }, interval: 1000 };
+</script>
+<script src="hoursdock.min.js" defer></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"HoursDock","description":"「診療中」「受付終了」「本日休診」を自動で切り替える表示ライブラリ","codeRepository":"https://github.com/monou-jp/hoursdock","programmingLanguage":"JavaScript","license":"https://opensource.org/licenses/BSD-3-Clause","author":{"@type":"Organization","name":"門王","url":"https://monou.jp"}}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">本文へ移動</a>
+<header class="site-head">
+  <div class="w">
+    <a class="logo" href="./"><img src="img/logo.svg" alt="" width="28" height="28">HoursDock</a>
+    <nav class="site-nav" aria-label="サイト内">
+      <a href="#features">できること</a>
+      <a href="#demo">デモ</a>
+      <a href="#start">使い方</a>
+      <a href="guide.html">マニュアル</a>
+      <a href="playground.html">設定を作る</a>
+      <a href="https://github.com/monou-jp/hoursdock">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero">
+  <div class="w">
+    <div>
+      <h1>HoursDock</h1>
+      <p class="catch">「診療中」「受付終了」「本日休診」を<br>自動で切り替える表示ライブラリ</p>
+      <p>診療時間を日本語で書くだけで、ホームページに「いまの状態」と「次に開く日時」を表示します。祝日・第2土曜・年末年始・臨時休診も自動で反映。週間の時間表、休診日カレンダー、お知らせ欄も同じ設定から作れます。</p>
+      <p class="meta">依存ライブラリなし ・ サーバー不要 ・ script タグ1行 ・ BSD 3-Clause</p>
+      <div class="btns">
+        <a class="btn primary" href="#start">使い方を見る</a>
+        <a class="btn ghost" href="playground.html">自分の時間で試す</a>
+      </div>
+    </div>
+    <div class="hero-photo">
+      <img src="img/photo/hero.jpg" alt="夜の街角でスマートフォンを見る人" width="880" height="1100">
+      <div class="hero-card">
+        <span class="name">○○内科クリニック（いまの日本時間で表示）</span>
+        <div id="hero-status" data-realtime
+             data-hours="月火水金 9:00-12:00/11:30, 16:00-19:00/18:30; 木土 9:00-12:00/11:30"
+             data-closed="日祝, 第2土曜, 12/29-1/3(年末年始)"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="problem">
+  <div class="w split">
+    <div>
+      <span class="eyebrow">こんな困りごとに</span>
+      <h2>「行ってみたら閉まっていた」を減らす</h2>
+      <p class="lead">ホームページに診療時間の表を載せていても、見る人が知りたいのは「いま開いているか」「次はいつ開くか」です。</p>
+      <ul class="pains">
+        <li>「今日は何時まで？」「午後はやっていますか？」という電話が多い</li>
+        <li>祝日・第2土曜・お盆の休みを、毎回ページに手で書き足している</li>
+        <li>臨時休診のお知らせを出し忘れ、受付終了後に患者さんが来てしまう</li>
+        <li>受付終了と診療終了の時刻が違い、何時に行けばよいか伝わりにくい</li>
+        <li>深夜まで営業する店で、ラストオーダーの時刻を案内したい</li>
+      </ul>
+    </div>
+    <img src="img/photo/closed.jpg" alt="ガラス扉に掛けられた「Sorry we're closed」の札" width="1200" height="800" loading="lazy">
+  </div>
+</section>
+
+<section class="band soft" id="features">
+  <div class="w">
+    <span class="eyebrow">できること</span>
+    <h2>書くのは時間と休みだけ。あとは自動で切り替わります</h2>
+    <p class="lead">ブラウザの中だけで動くので、サーバーの設定やデータベースは要りません。静的な HTML サイト、WordPress、ホームページ作成サービスの「HTML を埋め込む」欄でも使えます。</p>
+    <div class="cards">
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+        <h3>いまの状態を自動表示</h3><p>診療中・受付終了・休憩中・診療前・終了・休診を区別し、「受付は11:30まで」「次の診療: 明日 9:00〜」も出します。</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg></div>
+        <h3>日本語でそのまま書ける</h3><p><code>月火水金 9:00-12:00/11:30</code>、<code>第2・4土</code>、<code>最終金曜</code>、<code>12/29-1/3(年末年始)</code> のように、院内の掲示と同じ感覚で書けます。</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div>
+        <h3>祝日を自動で判定</h3><p>内閣府の公表データを内蔵。公表前の年も祝日法の規定から計算するので、年が変わっても止まりません。</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11M15 9v11"/></svg></div>
+        <h3>時間表・カレンダー・お知らせ</h3><p>同じ設定から、週間の時間表、月の休診日カレンダー、「12/29〜1/3 休診（年末年始）」のようなお知らせ欄を作れます。</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></div>
+        <h3>深夜営業・ラストオーダー</h3><p><code>18:00-2:00/1:30</code> のように日をまたぐ営業も正しく判定。「まもなくラストオーダー」の表示もできます。</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></div>
+        <h3>検索エンジン向けのデータ</h3><p>schema.org の営業時間（構造化データ）を同じ設定から作り、<code>&lt;head&gt;</code> に入れられます。</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div>
+        <h3>どこから見ても日本時間</h3><p>見る人の端末が海外の時刻設定でも、日本時間で判定します。旅行者や海外在住の方にも正しく伝わります。</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></div>
+        <h3>軽くて安全</h3><p>依存ライブラリなし、外部への通信なし。文字はすべてテキストとして表示し、CSP（コンテンツ セキュリティ ポリシー）のある環境でも使えます。</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="demo">
+  <div class="w">
+    <span class="eyebrow">この場で試す</span>
+    <h2>日時を動かして、表示の切り替わりを確かめる</h2>
+    <p class="lead">下の4つの表示は、すべて同じ1つの設定から作っています。ボタンを押すと、その日時の表示に変わります。</p>
+    <div class="demo-panel">
+      <div class="demo-ctl">
+        <label>確認したい日時（日本時間）<input type="datetime-local" id="demo-time" value="2026-12-23T11:40"></label>
+        <button type="button" class="ctl-btn" id="demo-real">いまの日時にする</button>
+      </div>
+      <div class="chips" role="group" aria-label="よくある場面">
+        <button type="button" data-time="2026-12-23T08:30">診療前</button>
+        <button type="button" data-time="2026-12-23T10:00">午前の診療</button>
+        <button type="button" data-time="2026-12-23T11:10">まもなく受付終了</button>
+        <button type="button" data-time="2026-12-23T11:40" aria-pressed="true">受付終了</button>
+        <button type="button" data-time="2026-12-23T14:00">昼休み</button>
+        <button type="button" data-time="2026-12-24T15:00">木曜の午後</button>
+        <button type="button" data-time="2026-12-12T10:00">第2土曜</button>
+        <button type="button" data-time="2026-12-30T10:00">臨時診療</button>
+        <button type="button" data-time="2027-01-01T10:00">元日</button>
+      </div>
+      <div class="demo-grid">
+        <div>
+          <h3>いまの状態（badge）</h3>
+          <div class="demo-now"><div id="demo-clinic" data-hoursdock
+               data-hours="月火水金 9:00-12:00/11:30, 16:00-19:00/18:30; 木土 9:00-12:00/11:30"
+               data-closed="日祝, 第2土曜, 12/29-1/3(年末年始)"
+               data-open="2026-12-30 9:00-11:00(臨時診療)"
+               data-soon="30"></div></div>
+          <h3>週間の時間表（table）</h3>
+          <div data-hoursdock="table" data-from="#demo-clinic"></div>
+          <h3 style="margin-top:1.2rem">お知らせ（notice）</h3>
+          <div data-hoursdock="notice" data-from="#demo-clinic" data-days="45"></div>
+        </div>
+        <div>
+          <h3>休診日カレンダー（calendar）</h3>
+          <div data-hoursdock="calendar" data-from="#demo-clinic"></div>
+        </div>
+      </div>
+    </div>
+    <h3>このデモの設定</h3>
+<pre><code>&lt;div id="clinic" data-hoursdock
      data-hours="月火水金 9:00-12:00/11:30, 16:00-19:00/18:30; 木土 9:00-12:00/11:30"
-     data-closed="日祝, 第2土曜, 12/29-1/3(年末年始)"></div>
-<div class="ctl"><label>確認したい日時<input type="datetime-local" id="t" value="2026-12-23T11:40"></label><button type="button" id="real">現在の時刻に戻す</button></div>
-<div class="chips"><button type="button" data-t="2026-12-23T08:30">診療前</button><button type="button" data-t="2026-12-23T10:00">午前の診療</button><button type="button" data-t="2026-12-23T11:40">受付終了</button><button type="button" data-t="2026-12-23T14:00">昼休み</button><button type="button" data-t="2026-12-24T15:00">木曜の午後</button><button type="button" data-t="2026-12-12T10:00">第2土曜</button><button type="button" data-t="2027-01-01T10:00">元日</button></div></div><pre><code>&lt;div id=&quot;now&quot; data-hoursdock
-     data-hours=&quot;月火水金 9:00-12:00/11:30, 16:00-19:00/18:30; 木土 9:00-12:00/11:30&quot;
-     data-closed=&quot;日祝, 第2土曜, 12/29-1/3(年末年始)&quot;&gt;&lt;/div&gt;</code></pre></section>
-<section class="demo"><div><h3>週間の時間表</h3><p>上と同じ設定から表を作ります。</p></div><div class="live"><div id="week" data-hoursdock="table" data-from="#now"></div>
-</div><pre><code>&lt;div id=&quot;week&quot; data-hoursdock=&quot;table&quot; data-from=&quot;#now&quot;&gt;&lt;/div&gt;</code></pre></section>
-<section class="demo"><div><h3>お店の表示</h3><p>深夜営業とラストオーダーの例です。祝日も曜日どおりに営業します。</p></div><div class="live"><div data-hoursdock data-preset="shop" data-holidays="normal"
-     data-hours="月-土 18:00-2:00/1:30"></div>
-</div><pre><code>&lt;div data-hoursdock data-preset=&quot;shop&quot; data-holidays=&quot;normal&quot;
-     data-hours=&quot;月-土 18:00-2:00/1:30&quot;&gt;&lt;/div&gt;</code></pre></section>
+     data-closed="日祝, 第2土曜, 12/29-1/3(年末年始)"
+     data-open="2026-12-30 9:00-11:00(臨時診療)"
+     data-soon="30"&gt;&lt;/div&gt;
 
-<h2 id="screen">画面の例</h2><figure><figcaption>1日の表示の移り変わり</figcaption><div class="shot js"><img src="img/states.png" alt="1日の表示の移り変わり" loading="lazy"></div></figure><figure><figcaption>週間の時間表</figcaption><div class="shot js"><img src="img/table.png" alt="週間の時間表" loading="lazy"></div></figure>
-<h2 id="feat">できること</h2><ul><li><code>月火水金 9:00-12:00/11:30</code> のような日本語の書き方で設定できる</li><li>受付終了・昼休み・診療前・終了後を区別し、次に開く日時も出す</li><li>祝日、第◯曜日、年末年始、臨時休診・臨時診療に対応</li><li>深夜営業（18:00-2:00）に対応</li><li>週間の時間表と、検索エンジン向け構造化データも同じ設定から作れる</li><li>見る人の端末がどの国の時刻でも、日本時間で判定する</li><li>医院（clinic）・店舗（shop）・事務所（office）の文言を同梱</li></ul>
-<h2 id="start">導入のしかた</h2><ol class="start"><li><a href="hoursdock.min.js" download>hoursdock.min.js</a> をダウンロードして、サイトの中に置く</li><li>HTML に次のように書く（ファイル名は、置いたものに合わせる）</li></ol><pre class="solo"><code>&lt;div data-hoursdock
-     data-hours=&quot;月火水金 9:00-12:00/11:30, 16:00-19:00/18:30; 木土 9:00-12:00/11:30&quot;
-     data-closed=&quot;日祝, 第2土曜, 12/29-1/3(年末年始)&quot;&gt;&lt;/div&gt;
+&lt;div data-hoursdock="table"    data-from="#clinic"&gt;&lt;/div&gt;
+&lt;div data-hoursdock="calendar" data-from="#clinic"&gt;&lt;/div&gt;
+&lt;div data-hoursdock="notice"   data-from="#clinic"&gt;&lt;/div&gt;</code></pre>
+  </div>
+</section>
 
-&lt;script src=&quot;hoursdock.js&quot; defer&gt;&lt;/script&gt;</code></pre>
-<p>ファイルを置かずに、CDN から読み込むこともできます。業務システムや、外部に接続できない環境では、ファイルを置く方法を使ってください。</p><pre class="solo"><code>&lt;script src=&quot;https://cdn.jsdelivr.net/gh/monou-jp/hoursdock@1.0.0/hoursdock.min.js&quot; defer&gt;&lt;/script&gt;</code></pre>
-<h2 id="options">指定できる項目</h2><div class="scroll"><table><thead><tr><th>指定</th><th>既定値</th><th>内容</th></tr></thead><tbody><tr><td><code>data-hoursdock</code></td><td><code>badge</code></td><td><code>table</code> にすると週間の時間表を出す</td></tr><tr><td><code>data-hours</code></td><td>なし</td><td><code>曜日 開始-終了/受付終了</code>。同じ日の時間帯は <code>,</code>、曜日の組は <code>;</code> で区切る。曜日は <code>月-金</code> <code>平日</code> <code>毎日</code> <code>土日</code> <code>祝</code> <code>第2・4土</code> など</td></tr><tr><td><code>data-closed</code></td><td>なし</td><td>休み。曜日（<code>日祝</code> <code>第2土曜</code>）、毎年の日付（<code>12/29-1/3</code>）、年つきの日付（<code>2026-08-13~2026-08-15</code>）。<code>(お盆)</code> のように理由を添えられる</td></tr><tr><td><code>data-open</code></td><td>なし</td><td>臨時の時間。<code>2026-12-30 9:00-11:00(臨時診療)</code>。複数は <code>;</code> で区切る</td></tr><tr><td><code>data-holidays</code></td><td><code>closed</code></td><td><code>normal</code> にすると祝日も曜日どおり。<code>data-hours</code> に <code>祝</code> があればそちらを優先</td></tr><tr><td><code>data-preset</code></td><td><code>clinic</code></td><td><code>shop</code> / <code>office</code></td></tr><tr><td><code>data-labels</code></td><td>なし</td><td>文言の上書き（JSON）。例: <code>{"open":"受付中です"}</code></td></tr><tr><td><code>data-detail</code></td><td><code>true</code></td><td><code>false</code> で補足文を出さない</td></tr><tr><td><code>data-ics</code></td><td>なし</td><td>休診日カレンダー（.ics）のURL。件名に「休」を含む終日予定を休みにする（語は <code>data-ics-match</code> で変更）</td></tr><tr><td><code>data-from</code></td><td>なし</td><td>別の要素の設定を使い回す（セレクタ）</td></tr></tbody></table></div>
-<h2 id="api">JavaScript から使う</h2><pre class="solo"><code>// 画面なしで判定だけ使う
-const s = HoursDock.create({ hours: &#x27;平日 9:00-18:00&#x27;, closed: &#x27;第3水曜&#x27; });
-s.status();            // { status, isOpen, label, detail, closesAt, next, ... }
-s.jsonLd({ &#x27;@type&#x27;: &#x27;MedicalClinic&#x27;, name: &#x27;○○医院&#x27; });   // 構造化データ
+<section class="band soft" id="uses">
+  <div class="w">
+    <span class="eyebrow">用途</span>
+    <h2>医院だけでなく、時間の決まった窓口ならどこでも</h2>
+    <p class="lead">文言は「医院」「店舗」「事務所」の3種類を同梱しています。個別の言い回しも変えられます。</p>
+    <div class="uses">
+      <article class="use">
+        <img src="img/photo/clinic.jpg" alt="明るい待合室のソファ" width="1200" height="800" loading="lazy">
+        <div>
+          <h3>医院・クリニック・歯科</h3>
+          <p>午前・午後の2部制、受付終了、木曜午後休診、第2土曜休診、学会による臨時休診まで。「診療中」「受付終了」「本日休診」を表示します。</p>
+<pre><code>data-hours="月火水金 9:00-12:00/11:30,
+  16:00-19:00/18:30; 木土 9:00-12:00/11:30"
+data-closed="日祝, 第2土曜"</code></pre>
+        </div>
+      </article>
+      <article class="use">
+        <img src="img/photo/shop.jpg" alt="夜に明かりのともる店先" width="1200" height="800" loading="lazy">
+        <div>
+          <h3>飲食店・美容室・店舗</h3>
+          <p>深夜2時までの営業やラストオーダー、祝日も営業する店に。「営業中」「ラストオーダー終了」「本日定休日」を表示します。</p>
+<pre><code>data-preset="shop" data-holidays="normal"
+data-hours="月-土 18:00-2:00/1:30"
+data-closed="第3月曜"</code></pre>
+        </div>
+      </article>
+      <article class="use">
+        <img src="img/photo/office.jpg" alt="机と椅子が並ぶ相談室" width="1200" height="800" loading="lazy">
+        <div>
+          <h3>事務所・相談窓口・施設</h3>
+          <p>士業の事務所、自治会館、相談窓口、学童など。「受付中」「本日の受付終了」「本日休業」を表示します。</p>
+<pre><code>data-preset="office"
+data-hours="平日 9:00-12:00, 13:00-17:30/17:00"
+data-closed="土日祝, 最終金曜(研修日)"</code></pre>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
 
-// 祝日を追加（内閣府CSVの文字列、配列、オブジェクトのいずれか）
-HoursDock.addHolidays({ &#x27;2028-01-10&#x27;: &#x27;成人の日&#x27; });</code></pre><p><code>status</code> は <code>open</code>（受付中） / <code>last</code>（受付終了・診療は継続中） / <code>before</code> / <code>break</code> / <code>after</code> / <code>closed</code> です。</p>
-<h2 id="notes">注意点</h2><ul><li><strong>祝日データは2026年と2027年を収録しています</strong>（内閣府の公表分）。翌々年分は公表後に足してください。期間を過ぎるとコンソールに警告を出し、<code>status().holidayDataMissing</code> が <code>true</code> になります。</li><li>優先順位は「臨時の時間 → 日付指定の休み → 休みの曜日・祝日 → 通常の曜日」です。</li><li>書き間違いがあると表示せず、コンソールに理由を出します。公開前に一度確認してください。</li><li>急な休診は自動では反映されません。<code>data-closed</code> を更新するか、.ics を使ってください。</li><li>.ics の繰り返し予定（RRULE）と時刻つきの予定は読みません。</li></ul>
-<h2 id="env">動作環境</h2><p>Chrome・Edge・Firefox・Safari の最近の版を想定しています。Internet Explorer では動きません。動作確認は Chromium で行っています。ほかのブラウザで使う場合は、公開前に確認してください。</p>
-</main></div><footer class="w"><p>BSD 3-Clause License / 制作: <a href="https://monou.jp">門王</a></p></footer></body></html>
+<section class="band" id="start">
+  <div class="w">
+    <span class="eyebrow">使い方</span>
+    <h2>3ステップで設置できます</h2>
+    <div class="table-wrap"><img src="img/flow.svg" alt="読み込む（hoursdock.js を置き、script を1行足す） → 時間を書く（診療時間と休みを、日本語で属性に書く） → 自動で切替（時刻・曜日・祝日に合わせて表示が変わる）" width="960" height="170" style="min-width:40rem;width:100%"></div>
+    <ol class="steps">
+      <li><div>
+        <h3>ファイルを読み込む</h3>
+        <p><a href="hoursdock.min.js" download>hoursdock.min.js</a> をダウンロードしてサイトに置き、<code>&lt;/body&gt;</code> の前か <code>&lt;head&gt;</code> に1行足します。CDN から読み込むこともできます。</p>
+<pre><code>&lt;script src="hoursdock.min.js" defer&gt;&lt;/script&gt;
+
+&lt;!-- または CDN から --&gt;
+&lt;script src="https://cdn.jsdelivr.net/gh/monou-jp/hoursdock@1.1.0/dist/hoursdock.min.js" defer&gt;&lt;/script&gt;</code></pre>
+      </div></li>
+      <li><div>
+        <h3>時間と休みを書く</h3>
+        <p>表示したい場所に、時間と休みを書いた要素を置きます。書き方に迷ったら <a href="playground.html">設定を作るページ</a> で、入力しながら確かめられます。</p>
+<pre><code>&lt;div data-hoursdock
+     data-hours="月火水金 9:00-12:00/11:30, 16:00-19:00/18:30; 木土 9:00-12:00/11:30"
+     data-closed="日祝, 第2土曜, 12/29-1/3(年末年始)"&gt;&lt;/div&gt;</code></pre>
+      </div></li>
+      <li><div>
+        <h3>必要なら表やカレンダーも</h3>
+        <p><code>data-from</code> で設定を使い回せば、時間表やカレンダーを並べても、書き直すのは1か所だけです。</p>
+<pre><code>&lt;div data-hoursdock="table" data-from="[data-hours]"&gt;&lt;/div&gt;</code></pre>
+      </div></li>
+    </ol>
+    <p>属性の一覧や JavaScript からの使い方は <a href="guide.html">マニュアル</a> をご覧ください。</p>
+  </div>
+</section>
+
+<section class="band soft" id="screens">
+  <div class="w">
+    <span class="eyebrow">画面の例</span>
+    <h2>表示の種類</h2>
+    <div class="shots">
+      <figure><figcaption>1日の表示の移り変わり</figcaption><img src="img/states.png" alt="診療時間前、診療中、受付終了、休憩時間中、本日の診療は終了しました、本日休診などの表示例" width="960" height="600" loading="lazy"></figure>
+      <figure><figcaption>週間の時間表</figcaption><img src="img/table.png" alt="曜日ごとに○と休を並べた診療時間の表" width="960" height="600" loading="lazy"></figure>
+      <figure><figcaption>休診日カレンダー</figcaption><img src="img/calendar.png" alt="月のカレンダーに、診療日・午前のみ・休診日を表示した例" width="960" height="600" loading="lazy"></figure>
+      <figure><figcaption>スマートフォンでの表示</figcaption><img src="img/phone.png" alt="スマートフォンの画面に、医院のページと診療中の表示、お知らせが出ている例" width="960" height="600" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="faq">
+  <div class="w">
+    <span class="eyebrow">よくある質問</span>
+    <h2>よくある質問</h2>
+    <details><summary>料金はかかりますか？</summary><p>かかりません。BSD 3-Clause ライセンスのオープンソースです。商用のサイトでも、著作権表示を残せば自由に使えます。</p></details>
+    <details><summary>WordPress やホームページ作成サービスでも使えますか？</summary><p>HTML と script タグを書ける場所なら使えます。WordPress ではカスタム HTML ブロックに要素を書き、テーマに script を足してください。サービスによっては script が書けない場合があります。</p></details>
+    <details><summary>急な休診はどう反映しますか？</summary><p><code>data-closed</code> に日付を書き足すか、休診日を登録したカレンダーの .ics ファイルを <code>data-ics</code> で読み込みます。書き足した日はお知らせ欄とカレンダーにも出ます。</p></details>
+    <details><summary>祝日のデータは毎年更新が必要ですか？</summary><p>内閣府が公表した年（2026・2027年）は公表データを、それ以外の年は祝日法の規定から計算した祝日を使うので、更新しなくても動き続けます。春分・秋分の日は計算による推定のため、公表後に版を上げるか <code>HoursDock.addHolidays()</code> で公表データを入れると確実です。</p></details>
+    <details><summary>個人情報や閲覧データを送信しますか？</summary><p>送信しません。判定はすべて見る人のブラウザの中で行い、外部への通信は <code>data-ics</code> を指定したときの .ics ファイルの読み込みだけです。</p></details>
+    <details><summary>Googleマップの営業時間と連動しますか？</summary><p>連動はしません。構造化データ（schema.org）を出力できるので、検索エンジンにはページから営業時間を伝えられます。Googleビジネスプロフィールの営業時間は、別途そちらで更新してください。</p></details>
+  </div>
+</section>
+
+<section class="band soft">
+  <div class="w">
+    <h2>始めてみる</h2>
+    <p class="lead">まずは「設定を作る」ページで、自分の施設の時間を入力してみてください。そのまま貼り付けられる HTML ができます。</p>
+    <div class="btns">
+      <a class="btn primary" href="playground.html">設定を作る</a>
+      <a class="btn ghost" href="guide.html">マニュアルを読む</a>
+      <a class="btn ghost" href="https://github.com/monou-jp/hoursdock">GitHub で見る</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-foot">
+  <div class="w">
+    <p>HoursDock — BSD 3-Clause License / 制作: <a href="https://monou.jp">門王</a> / <a href="https://github.com/monou-jp/hoursdock">GitHub</a></p>
+    <p class="credits">写真: <a href="https://unsplash.com/photos/man-using-smartphone-on-tokyo-street-bxpZuMvadSo?utm_source=hoursdock&amp;utm_medium=referral">Wenhao Ruan</a>、
+      <a href="https://unsplash.com/photos/sorry-were-closed-signage-hanged-on-glass-door-C8jNJslQM3A?utm_source=hoursdock&amp;utm_medium=referral">Tim Mossholder</a>、
+      <a href="https://unsplash.com/photos/blue-couch-beside-green-potted-plant-B_sK_xgzwVA?utm_source=hoursdock&amp;utm_medium=referral">Benyamin Bohlouli</a>、
+      <a href="https://unsplash.com/photos/people-standing-in-front-of-store-during-night-time-0IvwihAQy5s?utm_source=hoursdock&amp;utm_medium=referral">Yuya Yoshioka</a>、
+      <a href="https://unsplash.com/photos/modern-office-with-desk-chairs-and-computer-bdeLBIPYUrE?utm_source=hoursdock&amp;utm_medium=referral">Irshad Pathan</a>
+      （<a href="https://unsplash.com/?utm_source=hoursdock&amp;utm_medium=referral">Unsplash</a>）。写真の施設・人物は HoursDock とは関係ありません。</p>
+  </div>
+</footer>
+<script>
+  // ヒーローの表示だけは、デモの日時ではなく実際の現在時刻で動かす
+  document.addEventListener('DOMContentLoaded', function () {
+    HoursDock.mount(document.getElementById('hero-status'), { now: function () { return new Date(); }, interval: 20000 });
+  });
+</script>
+</body>
+</html>

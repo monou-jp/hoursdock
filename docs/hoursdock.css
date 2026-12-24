@@ -1,0 +1,34 @@
+/*! HoursDock v1.1.0 | BSD-3-Clause | hoursdock.js が自動で入れる CSS と同じ内容です */
+.hoursdock{display:inline-flex;align-items:center;gap:.5em;flex-wrap:wrap;line-height:1.5}
+.hoursdock-badge{display:inline-flex;align-items:center;gap:.4em;padding:.2em .8em;border-radius:999px;font-weight:700;color:#fff;background:var(--hoursdock-off,#5f6b7a)}
+.hoursdock-badge::before{content:"";width:.55em;height:.55em;border-radius:50%;background:currentColor}
+.hoursdock[data-status=open] .hoursdock-badge{background:var(--hoursdock-open,#0b7a4b)}
+.hoursdock[data-status=last] .hoursdock-badge,.hoursdock[data-status=break] .hoursdock-badge,.hoursdock[data-soon] .hoursdock-badge{background:var(--hoursdock-pause,#9a5b00)}
+.hoursdock-detail{font-size:.92em}
+.hoursdock-sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hoursdock-table,.hoursdock-cal table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+.hoursdock-table th,.hoursdock-table td,.hoursdock-cal th,.hoursdock-cal td{border:1px solid var(--hoursdock-line,#c9d1da);padding:.5em .3em;text-align:center}
+.hoursdock-table thead th,.hoursdock-cal thead th{background:var(--hoursdock-head,rgba(127,140,155,.15))}
+.hoursdock-table .is-today{background:var(--hoursdock-today,rgba(240,165,0,.2))}
+.hoursdock-table small{display:block;font-weight:400}
+.hoursdock-notes,.hoursdock-notice{margin:.5em 0 0;padding:0;list-style:none;font-size:.9em}
+.hoursdock-notice{font-size:1em;margin:0}
+.hoursdock-notice li{padding:.4em 0;border-bottom:1px solid var(--hoursdock-line,#c9d1da)}
+.hoursdock-notice time{font-weight:700;margin-right:.5em;font-variant-numeric:tabular-nums}
+.hoursdock-notice .is-closed .hoursdock-notice-text{color:var(--hoursdock-alert,#c0392b);font-weight:700}
+.hoursdock-cal{max-width:30rem}
+.hoursdock-cal table{table-layout:fixed}
+.hoursdock-cal td{padding:.3em 0;height:3.2em;vertical-align:top}
+.hoursdock-cal-head{display:flex;align-items:center;justify-content:space-between;gap:.5em;margin-bottom:.4em;font-weight:700;font-size:1.1em}
+.hoursdock-cal-head button{font:inherit;font-size:.9em;min-width:2.6em;min-height:2.4em;border:1px solid var(--hoursdock-line,#c9d1da);border-radius:.4em;background:transparent;color:inherit;cursor:pointer}
+.hoursdock-cal-head button:disabled{opacity:.35;cursor:default}
+.hoursdock-cal-day{display:block;font-weight:700}
+.hoursdock-cal-mark{display:block;font-size:.78em}
+.hoursdock-cal .is-sun .hoursdock-cal-day,.hoursdock-cal .is-holiday .hoursdock-cal-day{color:var(--hoursdock-sun,#d0393b)}
+.hoursdock-cal .is-sat .hoursdock-cal-day{color:var(--hoursdock-sat,#2a6fdb)}
+.hoursdock-cal .is-closed{background:var(--hoursdock-closed,rgba(95,107,122,.16))}
+.hoursdock-cal .is-am,.hoursdock-cal .is-pm{background:var(--hoursdock-half,rgba(154,91,0,.12))}
+.hoursdock-cal .is-irregular .hoursdock-cal-mark{font-weight:700;text-decoration:underline}
+.hoursdock-cal .is-today{outline:3px solid var(--hoursdock-open,#0b7a4b);outline-offset:-3px}
+.hoursdock-cal-legend{display:flex;flex-wrap:wrap;gap:.2em 1em;margin:.5em 0 0;padding:0;list-style:none;font-size:.85em}
+.hoursdock-cal-legend span{display:inline-block;min-width:1.6em;margin-right:.3em;padding:0 .3em;text-align:center;border:1px solid var(--hoursdock-line,#c9d1da)}

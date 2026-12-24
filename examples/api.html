@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JavaScript から使う | HoursDock サンプル</title>
+<link rel="stylesheet" href="style.css">
+<script>
+  // 自動の表示を止め、自分で mount する場合
+  window.HOURSDOCK_CONFIG = { autoInit: false };
+</script>
+<script src="../dist/hoursdock.js"></script>
+</head>
+<body>
+<main>
+  <p class="back"><a href="./">← サンプル集</a></p>
+  <h1>JavaScript から使う</h1>
+
+  <h2>1. 判定だけ使う</h2>
+  <pre><code id="out1"></code></pre>
+
+  <h2>2. 自分で表示を作り、変化を受け取る</h2>
+  <div id="badge"></div>
+  <p id="log"></p>
+
+  <h2>3. 設定のチェック</h2>
+  <pre><code id="out3"></code></pre>
+
+  <h2>4. 今年の祝日</h2>
+  <pre><code id="out4"></code></pre>
+</main>
+<script>
+  // 1. 判定だけ
+  var s = HoursDock.create({ hours: '平日 9:00-18:00/17:30', closed: '土日祝, 第3水曜' });
+  var r = s.status();
+  document.getElementById('out1').textContent =
+    'status: ' + r.status + '\nlabel: ' + r.label + '\ndetail: ' + r.detail +
+    '\n\nこの先30日のお知らせ:\n' + JSON.stringify(s.upcoming(30), null, 2);
+
+  // 2. 表示を作る（hoursdock:change は状態が変わるたびに届く）
+  var el = document.getElementById('badge');
+  el.addEventListener('hoursdock:change', function (e) {
+    document.getElementById('log').textContent = '状態: ' + e.detail.status + '（' + e.detail.label + '）';
+  });
+  HoursDock.mount(el, { hours: '毎日 10:00-20:00', preset: 'shop', holidays: 'normal' });
+
+  // 3. チェック（表示はせず、書き間違いだけを調べる）
+  document.getElementById('out3').textContent = JSON.stringify(
+    HoursDock.validate({ hours: '月 9:00-12:00, 11:00-13:00', closed: '第6土曜' }), null, 2);
+
+  // 4. 祝日（公表データのない年は祝日法から計算）
+  document.getElementById('out4').textContent = JSON.stringify(HoursDock.holidays(new Date().getFullYear()), null, 2);
+</script>
+</body>
+</html>

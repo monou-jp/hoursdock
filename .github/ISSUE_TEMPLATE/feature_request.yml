@@ -1,0 +1,21 @@
+name: 機能の要望
+description: こういう書き方・表示に対応してほしい、という要望
+labels: [enhancement]
+body:
+  - type: textarea
+    id: case
+    attributes:
+      label: 困っていること
+      description: どんな施設で、どんな時間の決め方をしていて、何が表せないのかを書いてください
+      placeholder: 例) 毎月第1日曜だけ午前に診療していて、それを表に出したい
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: こう書けたらよい、という案
+      render: html
+  - type: textarea
+    id: other
+    attributes:
+      label: その他

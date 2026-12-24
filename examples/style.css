@@ -1,0 +1,18 @@
+/* サンプル用の見た目（HoursDock の動作には不要です） */
+:root { --ink: #1b2a36; --sub: #526371; --line: #d3dbe2; --key: #0b5c7a; color-scheme: light dark; }
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); background: #fff; font: 16px/1.8 "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI", Meiryo, sans-serif; }
+@media (prefers-color-scheme: dark) {
+  :root { --ink: #e6edf3; --sub: #a5b3c0; --line: #3a4652; --key: #7cc4e4; }
+  body { background: #11181f; }
+}
+main { max-width: 52rem; margin: 0 auto; padding: 1.5rem 16px 4rem; }
+h1 { font-size: 1.6rem; line-height: 1.4; margin: 0 0 .8rem; }
+h2 { font-size: 1.2rem; margin: 2.2rem 0 .7rem; }
+a { color: var(--key); }
+p.lead { color: var(--sub); margin-top: 0; }
+section.box { border: 1px solid var(--line); border-radius: .5rem; padding: 1rem 1.2rem; margin: 0 0 1rem; }
+pre { overflow: auto; padding: .8rem 1rem; background: #16222c; color: #e8eef3; border-radius: .4rem; font: .85rem/1.6 Consolas, Menlo, monospace; }
+code { font-family: Consolas, Menlo, monospace; }
+.back { font-size: .9rem; }
+[data-ics-error]::after { content: "（休診日カレンダーを読み込めませんでした）"; color: #c0392b; margin-left: .5em; }

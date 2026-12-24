@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>.ics で休みを管理 | HoursDock サンプル</title>
+<link rel="stylesheet" href="style.css">
+<script src="../dist/hoursdock.js" defer></script>
+</head>
+<body>
+<main>
+  <p class="back"><a href="./">← サンプル集</a></p>
+  <h1>.ics カレンダーで休みを管理する</h1>
+  <p class="lead">件名に「休」を含む終日予定を休みとして扱います。<code>holidays.ics</code> の「勉強会」は「休」を含まないので、休みになりません。</p>
+  <p class="lead">このページは <code>npm run serve</code> で起動したサーバーから開いてください（<code>file://</code> では .ics を読み込めません）。</p>
+
+  <div id="c" data-hoursdock
+       data-hours="平日 9:00-12:00/11:30, 15:00-18:00/17:30; 土 9:00-12:00/11:30"
+       data-closed="日祝"
+       data-ics="holidays.ics"></div>
+
+  <h2>この先のお知らせ</h2>
+  <section class="box"><div data-hoursdock="notice" data-from="#c" data-days="120"></div></section>
+
+  <h2>カレンダー</h2>
+  <div data-hoursdock="calendar" data-from="#c"></div>
+
+  <h2>カレンダーアプリで管理する場合</h2>
+  <ol>
+    <li>休診日だけのカレンダーを作り、終日予定で「休診」「臨時休診（学会）」などと登録する</li>
+    <li>カレンダーから .ics を書き出し、サイトの中に置く（休みを足したら置き換える）</li>
+    <li><code>data-ics="置いた場所"</code> を指定する</li>
+  </ol>
+  <p>ほかのサイトにある .ics を直接読む場合は、そのサーバーが CORS を許可している必要があります。同じサイトの中に置く方法をおすすめします。</p>
+</main>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- インラインのスタイルとスクリプトを許さない、厳しめの CSP -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'">
+<title>CSP がある環境 | HoursDock サンプル</title>
+<link rel="stylesheet" href="style.css">
+<!-- 標準の CSS は外部ファイルで読み込む -->
+<link rel="stylesheet" href="../dist/hoursdock.css">
+<!-- CSS の自動挿入を止める設定も、外部ファイルに書く -->
+<script src="csp-config.js"></script>
+<script src="../dist/hoursdock.js" defer></script>
+</head>
+<body>
+<main>
+  <p class="back"><a href="./">← サンプル集</a></p>
+  <h1>CSP（コンテンツ セキュリティ ポリシー）がある環境</h1>
+  <p class="lead"><code>style-src</code> に <code>'unsafe-inline'</code> がないと、HoursDock が自動で入れる <code>&lt;style&gt;</code> はブロックされます。その場合は <code>dist/hoursdock.css</code> を読み込み、自動挿入を止めてください。nonce を使う場合は <code>HOURSDOCK_CONFIG.cssNonce</code> を指定します。</p>
+
+  <div id="c" data-hoursdock data-hours="平日 9:00-18:00" data-closed="土日祝"></div>
+  <h2>受付時間</h2>
+  <div data-hoursdock="table" data-from="#c"></div>
+
+  <h2>csp-config.js の中身</h2>
+  <pre><code>window.HOURSDOCK_CONFIG = { css: false };</code></pre>
+</main>
+</body>
+</html>
