@@ -43,7 +43,7 @@
     "serve": "node scripts/serve.mjs"
   },
   "devDependencies": {
-    "terser": "5.36.0"
+    "terser": "5.51.4"
   },
   "repository": {
     "type": "git",
